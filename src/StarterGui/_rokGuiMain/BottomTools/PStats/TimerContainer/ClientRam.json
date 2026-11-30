@@ -1,0 +1,10 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "ClientRam",
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 30]
+    },
+    "Text": "Memory: 67 mb"
+  }
+}

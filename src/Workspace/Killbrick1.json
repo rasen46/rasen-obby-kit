@@ -1,0 +1,17 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "Killbrick1",
+    "CFrame": {
+      "CFrame": {
+        "position": [30.5, 1.5000019, 6.5]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Grass"
+    },
+    "Color": {
+      "Color3": [0.003921569, 0.5764706, 0.09019608]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Row3",
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 40]
+    },
+    "BackgroundTransparency": 1
+  }
+}

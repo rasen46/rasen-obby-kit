@@ -1,0 +1,13 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "ClientFPS",
+    "Size": {
+      "UDim2": [1.0, 0, 0.3, 0]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.38039216, 0.654902, 0.84313726]
+    },
+    "BackgroundTransparency": 0.5
+  }
+}

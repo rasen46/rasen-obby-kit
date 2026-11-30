@@ -1,0 +1,13 @@
+{
+  "class": "UIStroke",
+  "properties": {
+    "Name": "UIStroke",
+    "Transparency": 0.25,
+    "ApplyStrokeMode": {
+      "Enum": "ApplyStrokeMode.Border"
+    },
+    "LineJoinMode": {
+      "Enum": "LineJoinMode.Bevel"
+    }
+  }
+}

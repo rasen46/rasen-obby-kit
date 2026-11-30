@@ -1,0 +1,11 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "KeyOverlay",
+    "Size": {
+      "UDim2": [0.0, 250, 0.0, 150]
+    },
+    "BackgroundTransparency": 1,
+    "EditorCollapsed": true
+  }
+}

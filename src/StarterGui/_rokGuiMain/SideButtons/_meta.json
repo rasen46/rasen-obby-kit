@@ -1,0 +1,14 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "SideButtons",
+    "Position": {
+      "UDim2": [0.0, 10, 0.0, 10]
+    },
+    "Size": {
+      "UDim2": [0.1, 0, 1.0, -20]
+    },
+    "BackgroundTransparency": 1,
+    "EditorCollapsed": true
+  }
+}

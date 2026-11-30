@@ -1,0 +1,19 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "TextLabel",
+    "Position": {
+      "UDim2": [0.2, 0, 0.0, 0]
+    },
+    "Size": {
+      "UDim2": [0.8, 0, 1.0, 0]
+    },
+    "BackgroundTransparency": 1,
+    "Text": "0:00:000",
+    "TextSize": 25,
+    "TextScaled": true,
+    "Font": {
+      "Enum": "Font.Roboto"
+    }
+  }
+}

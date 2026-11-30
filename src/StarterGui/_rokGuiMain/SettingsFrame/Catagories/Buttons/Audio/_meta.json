@@ -1,0 +1,17 @@
+{
+  "class": "TextButton",
+  "properties": {
+    "Name": "Audio",
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 40]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.6392157, 0.6392157, 0.64705884]
+    },
+    "Text": "Audio",
+    "TextScaled": true,
+    "Font": {
+      "Enum": "Font.Mono"
+    }
+  }
+}

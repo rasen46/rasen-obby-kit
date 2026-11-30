@@ -1,0 +1,9 @@
+{
+  "class": "UIListLayout",
+  "properties": {
+    "Name": "UIListLayout",
+    "Padding": {
+      "UDim": [0.0, 5]
+    }
+  }
+}

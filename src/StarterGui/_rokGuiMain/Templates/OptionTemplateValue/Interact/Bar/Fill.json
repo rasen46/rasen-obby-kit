@@ -1,0 +1,12 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Fill",
+    "Size": {
+      "UDim2": [0.5, 0, 1.0, 0]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.75686276, 0.75686276, 0.75686276]
+    }
+  }
+}

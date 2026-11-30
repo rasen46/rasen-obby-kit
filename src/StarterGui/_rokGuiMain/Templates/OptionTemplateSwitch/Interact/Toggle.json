@@ -1,0 +1,11 @@
+{
+  "class": "TextButton",
+  "properties": {
+    "Name": "Toggle",
+    "Size": {
+      "UDim2": [1.0, 0, 1.0, 0]
+    },
+    "BackgroundTransparency": 1,
+    "Text": ""
+  }
+}

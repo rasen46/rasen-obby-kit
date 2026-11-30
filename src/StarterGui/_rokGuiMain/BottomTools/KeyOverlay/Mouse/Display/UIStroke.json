@@ -1,0 +1,11 @@
+{
+  "class": "UIStroke",
+  "properties": {
+    "Name": "UIStroke",
+    "Thickness": 1.5,
+    "Transparency": 0.3999999761581421,
+    "LineJoinMode": {
+      "Enum": "LineJoinMode.Bevel"
+    }
+  }
+}

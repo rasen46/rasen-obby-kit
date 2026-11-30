@@ -1,0 +1,14 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "TopUIContainer",
+    "Position": {
+      "UDim2": [0.0, 0, 0.0, 50]
+    },
+    "Size": {
+      "UDim2": [1.0, 0, 0.075, 0]
+    },
+    "BackgroundTransparency": 1,
+    "EditorCollapsed": true
+  }
+}

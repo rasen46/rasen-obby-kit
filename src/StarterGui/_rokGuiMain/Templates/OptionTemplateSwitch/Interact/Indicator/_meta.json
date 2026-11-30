@@ -1,0 +1,18 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Indicator",
+    "Position": {
+      "UDim2": [0.0, 0, 0.5, 0]
+    },
+    "Size": {
+      "UDim2": [0.25, 0, 1.0, 0]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 0.5]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.8901961, 0.8901961, 0.8901961]
+    }
+  }
+}

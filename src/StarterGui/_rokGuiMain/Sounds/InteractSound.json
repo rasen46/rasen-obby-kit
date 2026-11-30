@@ -1,0 +1,7 @@
+{
+  "class": "Sound",
+  "properties": {
+    "Name": "InteractSound",
+    "SoundId": "/sound/4668"
+  }
+}

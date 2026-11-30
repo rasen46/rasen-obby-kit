@@ -1,0 +1,16 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "Top",
+    "Size": {
+      "UDim2": [1.0, 0, 0.1, 0]
+    },
+    "ZIndex": 2,
+    "BackgroundColor3": {
+      "Color3": [0.0, 0.0, 0.0]
+    },
+    "BackgroundTransparency": 0.8999999761581421,
+    "Text": "30 us",
+    "TextSize": 8
+  }
+}

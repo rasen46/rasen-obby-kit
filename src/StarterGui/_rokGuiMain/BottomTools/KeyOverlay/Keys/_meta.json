@@ -1,0 +1,14 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Keys",
+    "Size": {
+      "UDim2": [0.55, -2, 1.0, 0]
+    },
+    "BackgroundTransparency": 1,
+    "AutomaticSize": {
+      "Enum": "AutomaticSize.X"
+    },
+    "EditorCollapsed": true
+  }
+}

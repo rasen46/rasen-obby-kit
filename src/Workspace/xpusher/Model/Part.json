@@ -1,0 +1,39 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "Part",
+    "CFrame": {
+      "CFrame": {
+        "position": [-2.5, 1.5000019, 4.0]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "FrontSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "BackSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "RightSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "LeftSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "TopSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "BottomSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "Size": {
+      "Vector3": [3.0, 1.0, 4.0]
+    },
+    "Color": {
+      "Color3": [0.99999994, 0.99999994, 0.99999994]
+    },
+    "EditorCollapsed": true
+  }
+}

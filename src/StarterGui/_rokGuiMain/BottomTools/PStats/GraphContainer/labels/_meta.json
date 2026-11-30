@@ -1,0 +1,19 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "labels",
+    "Position": {
+      "UDim2": [1.0, 0, 0.0, 0]
+    },
+    "Size": {
+      "UDim2": [0.0, 10, 0.9, 0]
+    },
+    "AnchorPoint": {
+      "Vector2": [1.0, 0.0]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.5686275, 0.5686275, 0.5686275]
+    },
+    "BackgroundTransparency": 0.8999999761581421
+  }
+}

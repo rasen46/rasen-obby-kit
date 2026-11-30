@@ -1,0 +1,14 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "Title",
+    "Position": {
+      "UDim2": [0.0, 0, 0.9, 0]
+    },
+    "Size": {
+      "UDim2": [1.0, 0, 0.1, 0]
+    },
+    "BackgroundTransparency": 0.5,
+    "Text": "Microprofiler"
+  }
+}

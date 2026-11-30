@@ -1,0 +1,18 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "S",
+    "Size": {
+      "UDim2": [0.33, 0, 1.0, 0]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.5, 0.5]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.8666667, 0.47843137, 0.47843137]
+    },
+    "BackgroundTransparency": 0.5,
+    "Text": "S",
+    "TextSize": 20
+  }
+}

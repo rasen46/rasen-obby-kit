@@ -1,0 +1,13 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "KitTickTimes",
+    "Size": {
+      "UDim2": [1.0, 0, 0.3, 0]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.7254902, 0.19215687, 0.19215687]
+    },
+    "BackgroundTransparency": 0.5
+  }
+}

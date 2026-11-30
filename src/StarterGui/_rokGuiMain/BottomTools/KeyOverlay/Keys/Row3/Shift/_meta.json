@@ -1,0 +1,22 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "Shift",
+    "Position": {
+      "UDim2": [0.166, 0, 0.5, 0]
+    },
+    "Size": {
+      "UDim2": [0.33, -6, 1.0, 0]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.5, 0.5]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.5137255, 0.7372549, 0.8901961]
+    },
+    "BackgroundTransparency": 0.5,
+    "Text": "⇧",
+    "TextSize": 20,
+    "EditorCollapsed": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "class": "UICorner",
+  "properties": {
+    "Name": "UICorner",
+    "CornerRadius": {
+      "UDim": [0.0, 2]
+    }
+  }
+}

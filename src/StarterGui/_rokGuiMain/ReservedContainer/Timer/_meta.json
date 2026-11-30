@@ -1,0 +1,20 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Timer",
+    "Position": {
+      "UDim2": [0.5, 0, 1.0, 0]
+    },
+    "Size": {
+      "UDim2": [0.1, 0, 1.0, -10]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.5, 1.0]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.58431375, 0.58431375, 0.58431375]
+    },
+    "BackgroundTransparency": 0.5,
+    "EditorCollapsed": true
+  }
+}

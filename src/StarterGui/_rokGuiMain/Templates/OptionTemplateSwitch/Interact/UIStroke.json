@@ -1,0 +1,10 @@
+{
+  "class": "UIStroke",
+  "properties": {
+    "Name": "UIStroke",
+    "Thickness": 1.5,
+    "Color": {
+      "Color3": [0.44313726, 0.0, 0.0]
+    }
+  }
+}

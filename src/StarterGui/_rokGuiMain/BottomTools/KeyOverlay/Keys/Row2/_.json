@@ -1,0 +1,15 @@
+{
+  "class": "UIListLayout",
+  "properties": {
+    "Name": "_",
+    "FillDirection": {
+      "Enum": "FillDirection.Horizontal"
+    },
+    "HorizontalAlignment": {
+      "Enum": "HorizontalAlignment.Center"
+    },
+    "Padding": {
+      "UDim": [0.0, 4]
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "class": "TextButton",
+  "properties": {
+    "Name": "Visual",
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 40]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.6392157, 0.6392157, 0.64705884]
+    },
+    "Text": "Visual",
+    "TextSize": 16,
+    "TextScaled": true,
+    "Font": {
+      "Enum": "Font.Mono"
+    }
+  }
+}

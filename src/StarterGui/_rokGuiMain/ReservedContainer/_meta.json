@@ -1,0 +1,11 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "ReservedContainer",
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 50]
+    },
+    "BackgroundTransparency": 1,
+    "EditorCollapsed": true
+  }
+}

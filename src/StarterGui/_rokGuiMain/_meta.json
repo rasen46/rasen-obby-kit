@@ -1,0 +1,7 @@
+{
+  "class": "ScreenGui",
+  "properties": {
+    "Name": "_rokGuiMain",
+    "ResetOnSpawn": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "Baseplate",
+    "CFrame": {
+      "CFrame": {
+        "position": [0.0, -2.0, 0.0]
+      }
+    },
+    "TopSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "BottomSurface": {
+      "Enum": "SurfaceType.Inlet"
+    },
+    "Size": {
+      "Vector3": [255.0, 4.0, 255.0]
+    },
+    "Color": {
+      "Color3": [0.39215687, 0.39215687, 0.39215687]
+    },
+    "Locked": true,
+    "EditorCollapsed": true
+  }
+}

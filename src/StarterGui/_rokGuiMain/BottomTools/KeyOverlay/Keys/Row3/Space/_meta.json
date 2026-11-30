@@ -1,0 +1,23 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "Space",
+    "Position": {
+      "UDim2": [0.66, 0, 0.5, 0]
+    },
+    "Size": {
+      "UDim2": [0.66, -6, 1.0, 0]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.5, 0.5]
+    },
+    "LayoutOrder": 1,
+    "BackgroundColor3": {
+      "Color3": [0.5137255, 0.7372549, 0.8901961]
+    },
+    "BackgroundTransparency": 0.5,
+    "Text": "Space",
+    "TextSize": 20,
+    "EditorCollapsed": true
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Display",
+    "Size": {
+      "UDim2": [1.0, 0, 0.7, -2]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.68235296, 0.68235296, 0.68235296]
+    },
+    "BackgroundTransparency": 0.5,
+    "EditorCollapsed": true
+  }
+}

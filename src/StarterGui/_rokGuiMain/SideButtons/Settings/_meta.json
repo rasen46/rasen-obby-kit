@@ -1,0 +1,29 @@
+{
+  "class": "ImageButton",
+  "properties": {
+    "Name": "Settings",
+    "Position": {
+      "UDim2": [0.0, 0, 0.5, 0]
+    },
+    "Size": {
+      "UDim2": [0.0, 50, 0.0, 50]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 0.5]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.58431375, 0.58431375, 0.58431375]
+    },
+    "BackgroundTransparency": 0.5,
+    "Image": "/texture/5713",
+    "ScaleType": {
+      "Enum": "ScaleType.Slice"
+    },
+    "ResampleMode": {
+      "Enum": "ResamplerMode.Pixelated"
+    }
+  },
+  "attributes": {
+    "Tooltip": "Settings"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Dot",
+    "Position": {
+      "UDim2": [0.5, 0, 0.5, 0]
+    },
+    "Size": {
+      "UDim2": [0.0, 10, 0.0, 10]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.5, 0.5]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.5137255, 0.7372549, 0.8901961]
+    }
+  }
+}

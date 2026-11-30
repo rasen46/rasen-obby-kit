@@ -1,0 +1,19 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "stroke",
+    "Position": {
+      "UDim2": [0.0, 0, 1.0, 1]
+    },
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 1]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 1.0]
+    },
+    "ZIndex": 0,
+    "BackgroundColor3": {
+      "Color3": [0.0, 0.0, 0.0]
+    }
+  }
+}

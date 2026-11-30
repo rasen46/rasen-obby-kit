@@ -1,0 +1,20 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "fade",
+    "CFrame": {
+      "CFrame": {
+        "position": [1.0, 9.500002, 13.0]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [4.0, 1.0, 4.0]
+    },
+    "Color": {
+      "Color3": [0.99999994, 0.99999994, 0.99999994]
+    }
+  }
+}

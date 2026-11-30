@@ -1,0 +1,21 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "buttondeactivator2",
+    "CFrame": {
+      "CFrame": {
+        "position": [6.874999, 1.5, -7.875],
+        "quaternion": [0.0, 1.0, 0.0, 4.3711392e-08]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [1.25, 1.0, 1.25]
+    },
+    "Color": {
+      "Color3": [1.0, 0.10980392, 0.10980392]
+    }
+  }
+}

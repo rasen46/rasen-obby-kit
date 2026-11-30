@@ -1,0 +1,21 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "button3",
+    "CFrame": {
+      "CFrame": {
+        "position": [12.25, 1.5, -15.0],
+        "quaternion": [0.0, -0.7071067, 0.0, 0.7071068]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [4.0, 1.0, 4.0]
+    },
+    "Color": {
+      "Color3": [0.3764706, 1.0, 0.10980392]
+    }
+  }
+}

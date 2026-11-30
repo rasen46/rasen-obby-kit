@@ -1,0 +1,24 @@
+{
+  "class": "TextButton",
+  "properties": {
+    "Name": "Cata1",
+    "Position": {
+      "UDim2": [0.0, 1, 1.0, 1]
+    },
+    "Size": {
+      "UDim2": [0.25, -2, 1.0, 1]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 1.0]
+    },
+    "BackgroundColor3": {
+      "Color3": [0.91764706, 0.91764706, 0.91764706]
+    },
+    "Text": "sometghing",
+    "TextScaled": true,
+    "Font": {
+      "Enum": "Font.Mono"
+    },
+    "EditorCollapsed": true
+  }
+}

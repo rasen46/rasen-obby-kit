@@ -1,0 +1,17 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Content",
+    "Position": {
+      "UDim2": [0.25, 10, 1.0, -5]
+    },
+    "Size": {
+      "UDim2": [0.75, -15, 0.95, -20]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 1.0]
+    },
+    "BackgroundTransparency": 1,
+    "EditorCollapsed": true
+  }
+}

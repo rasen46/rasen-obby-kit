@@ -1,0 +1,20 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "zipline",
+    "CFrame": {
+      "CFrame": {
+        "position": [-32.0, 8.5, -30.5]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [4.0, 1.0, 1.0]
+    },
+    "Color": {
+      "Color3": [0.99999994, 0.99999994, 0.99999994]
+    }
+  }
+}

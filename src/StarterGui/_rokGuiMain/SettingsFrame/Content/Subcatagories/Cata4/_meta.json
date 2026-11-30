@@ -1,0 +1,21 @@
+{
+  "class": "TextButton",
+  "properties": {
+    "Name": "Cata4",
+    "Position": {
+      "UDim2": [0.75, 1, 1.0, 0]
+    },
+    "Size": {
+      "UDim2": [0.25, -2, 1.0, -2]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 1.0]
+    },
+    "Text": "idk option 3",
+    "TextScaled": true,
+    "Font": {
+      "Enum": "Font.Mono"
+    },
+    "EditorCollapsed": true
+  }
+}

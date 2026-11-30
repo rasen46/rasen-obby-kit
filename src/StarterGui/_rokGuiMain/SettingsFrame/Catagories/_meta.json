@@ -1,0 +1,16 @@
+{
+  "class": "Frame",
+  "properties": {
+    "Name": "Catagories",
+    "Position": {
+      "UDim2": [0.0, 5, 1.0, -5]
+    },
+    "Size": {
+      "UDim2": [0.25, -5, 0.95, -20]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 1.0]
+    },
+    "BackgroundTransparency": 1
+  }
+}

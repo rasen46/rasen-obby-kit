@@ -1,0 +1,25 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "elavator",
+    "CFrame": {
+      "CFrame": {
+        "position": [-21.0, 6.000004, -30.0]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [4.0, 10.0, 4.0]
+    },
+    "Color": {
+      "Color3": [0.88235295, 0.20784314, 0.20784314]
+    },
+    "Transparency": 0.5,
+    "CanCollide": false,
+    "AssemblyLinearVelocity": {
+      "Vector3": [0.0, 100.0, 0.0]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "b32",
+    "CFrame": {
+      "CFrame": {
+        "position": [12.25, 5.0, -29.0]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [4.0, 8.0, 4.0]
+    },
+    "Color": {
+      "Color3": [0.99999994, 0.99999994, 0.99999994]
+    }
+  }
+}

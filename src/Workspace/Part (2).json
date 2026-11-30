@@ -1,0 +1,22 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "Part",
+    "CFrame": {
+      "CFrame": {
+        "position": [6.25, 2.750002, -2.125]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [3.5, 3.5, 3.75]
+    },
+    "Color": {
+      "Color3": [0.99999994, 0.99999994, 0.99999994]
+    },
+    "Anchored": false,
+    "Massless": true
+  }
+}
