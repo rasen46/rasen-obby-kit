@@ -405,15 +405,19 @@ function module:Execute(obby, part, data)
 	})
 	
 	local connection, tID, teID
+
+	tID = ObbyAPI:InitConnection(obby, part, "Touched", function()
+		
+	end)
 	
-	local connection = UpdateService.Register(function(dt)
+	connection = UpdateService.Register(function(dt)
 		if not part then
 			return
 		end
 		
 	end)
 
-	return connection
+	return connection, tID, teID
 end
 
-return module
+return module
