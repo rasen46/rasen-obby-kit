@@ -9,7 +9,9 @@ local defaults = {
 		Duration = 0.2,
 		EasingDirection = "out",
 		EasingExponent = 2,
-		ApplyBooleansNow = false,
+		Settings = {
+			ApplyNonFloats = false,
+		}
 	},
 	Timers = {
 		Containers = {
@@ -169,7 +171,7 @@ local function setupTween(settings, shared, fallback)
 		),
 		EasingExponent = def(settings.EasingExponent, def(shared.EasingExponent, defaults.Tweens.EasingExponent)),
 		EasingStyle = def(settings.EasingStyle, fallback.EasingStyle),
-		Goals = def(settings.Goals, fallback.Goals),
+		Settings = ef(settings.Settings, fallback.Settings)
 	}
 end
 
