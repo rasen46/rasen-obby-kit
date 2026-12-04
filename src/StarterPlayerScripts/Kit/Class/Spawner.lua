@@ -1,5 +1,6 @@
 local ObbyAPI
 local UpdateService
+local PlayerService
 
 local defaults = {
     Tweens = {
@@ -370,12 +371,18 @@ local module = {
 	Packages = {
 		ObbyAPI = false,
 		UpdateService = false,
+		PlayerService = false,
 	},
 }
 
 function module.Init()
 	ObbyAPI = module.Packages.ObbyAPI
 	UpdateService = module.Packages.UpdateService
+	PlayerService = module.Packages.PlayerService
+end
+
+function module:Activate(cfg)
+
 end
 
 function module:Execute(obby, part, data)
@@ -388,8 +395,6 @@ function module:Execute(obby, part, data)
 		ActivateOnPart = def(data.ActivateOnPart, true),
 		ActivateOnClick = def(data.ActivateOnClick, false),
 		ActivateOnKey = def(data.ActivateOnKey, false),
-		
-		StickyActivate = def(data.StickyActivate, false),
 		
 	    TargetPosition = data.TargetPosition or part,
 	    TargetProperties = data.TargetProperties or defaults.TargetProperties,
@@ -404,9 +409,21 @@ function module:Execute(obby, part, data)
 		Tweens = {}
 	})
 	
-	local connection, tID, teID
+	local connection, tID, teID, kID
+	local lastHit
 
-	tID = ObbyAPI:InitConnection(obby, part, "Touched", function()
+	tID = ObbyAPI:InitConnection(obby, part, "Touched", function(hit)
+		local hPar = hit:FindFirstAncestorOfClass("Model")
+		if packagedData.ActivateOnPlayer and (hPar and hPar.Id) == PlayerService.Character.Id then
+			self:Activate(packagedData)
+		elseif packagedData.ActivateOnPart then
+			if not packagedData.ActivateOnPlayer or (hPar and hPar.Id) ~= PlayerService.Character.Id then
+				self:Activate(packagedData)
+			end
+		end
+	end)
+
+	teId = ObbyAPI:InitConnection(obby, part, "Touched", function()
 		
 	end)
 	
