@@ -385,6 +385,10 @@ function module:Activate(cfg)
 
 end
 
+function module:Deactivate(cfg)
+
+end
+
 function module:Execute(obby, part, data)
 	if not data then
 		error("Got 'nil' for data for " .. part.Name)
@@ -413,18 +417,22 @@ function module:Execute(obby, part, data)
 	local lastHit
 
 	tID = ObbyAPI:InitConnection(obby, part, "Touched", function(hit)
-		local hPar = hit:FindFirstAncestorOfClass("Model")
+		const hPar = hit:FindFirstAncestorOfClass("Model")
 		if packagedData.ActivateOnPlayer and (hPar and hPar.Id) == PlayerService.Character.Id then
+			lasthit = hit
 			self:Activate(packagedData)
 		elseif packagedData.ActivateOnPart then
 			if not packagedData.ActivateOnPlayer or (hPar and hPar.Id) ~= PlayerService.Character.Id then
+				lasthit = hit
 				self:Activate(packagedData)
 			end
 		end
 	end)
 
-	teId = ObbyAPI:InitConnection(obby, part, "Touched", function()
-		
+	teId = ObbyAPI:InitConnection(obby, part, "TouchEnded", function(hit) 
+		if hit == lastHit then
+			self:Deactivate(packagedData)
+		end
 	end)
 	
 	connection = UpdateService.Register(function(dt)
