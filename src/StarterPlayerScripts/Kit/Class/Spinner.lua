@@ -38,17 +38,20 @@ function module:Execute(obby, part, data)
         AngularSpeed = angularSpeed,
         Angle = angle,
     })
-
-    return UpdateService.Register(function(dt)
+    
+    @native local function process(dt)
         angle += angularSpeed * dt
-
-        part.Rotation = Vector3_new(
+        packagedData.Angle = angle
+            
+        return Vector3_new(
             axisX * angle + offsetX,
             axisY * angle + offsetY,
             axisZ * angle + offsetZ
         )
+    end
 
-        packagedData.Angle = angle
+    return UpdateService.Register(function(dt)
+        part.Rotation = process(dt)
     end)
 end
 

@@ -1,9 +1,0 @@
-{
-  "class": "SurfaceGui",
-  "properties": {
-    "Name": "SurfaceGui",
-    "SizingMode": {
-      "Enum": "SurfaceGuiSizingMode.PixelsPerStud"
-    }
-  }
-}

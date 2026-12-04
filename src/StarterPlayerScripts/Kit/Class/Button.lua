@@ -3,6 +3,7 @@ local UpdateService
 local TweeningService
 local TimerService
 local UIService
+local PlayerService
 
 local defaults = {
 	Tweens = {
@@ -376,6 +377,7 @@ local module = {
 		TweeningService = false,
 		TimerService = false,
 		UIService = false,
+		PlayerService = false,
 	},
 }
 
@@ -385,6 +387,7 @@ function module.Init()
 	TweeningService = module.Packages.TweeningService
 	TimerService = module.Packages.TimerService
 	UIService = module.Packages.UIService
+	PlayerService = module.Packages.PlayerService
 end
 
 function module:Execute(obby, part, data)
@@ -437,17 +440,20 @@ function module:Execute(obby, part, data)
 		if packagedData.Active or packagedData.Destroyed then
 			return
 		end
+		
 		if packagedData.Destroyed then
 		    ObbyAPI:DisconnectConnection(obby, part.Id, tID)
 		    return 
 		end
 		
+		local partModel = hit:FindFirstAncestorOfClass("Model")
+		
 		if packagedData.ActivateOnPlayer then
-	        if hit.Parent._id ~= game.Players.LocalPlayer.Character._id and not packagedData.ActivateOnPart then
+	        if (partModel and partModel.Id) ~= PlayerService.Character.Id and not packagedData.ActivateOnPart then
 	            return 
 	        end
 	    elseif packagedData.ActivateOnPart then
-	        if hit.Parent._id == game.Players.LocalPlayer.Character._id and not packagedData.ActivateOnPlayer then
+	        if (partModel and partModel.Id) == PlayerService.Character.Id and not packagedData.ActivateOnPlayer then
 	            return
 	        end
 	    end

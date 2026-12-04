@@ -4,19 +4,17 @@
     "Name": "Part",
     "CFrame": {
       "CFrame": {
-        "position": [6.25, 2.750002, -2.125]
+        "position": [-6.75, 1.5000038, -14.0]
       }
     },
     "Material": {
       "Enum": "Material.Plastic"
     },
     "Size": {
-      "Vector3": [3.5, 3.5, 3.75]
+      "Vector3": [4.0, 1.0, 4.0]
     },
     "Color": {
-      "Color3": [0.99999994, 0.99999994, 0.99999994]
-    },
-    "Anchored": false,
-    "Massless": true
+      "Color3": [1.0, 1.0, 0.0]
+    }
   }
 }

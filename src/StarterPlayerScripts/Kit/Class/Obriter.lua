@@ -58,6 +58,8 @@ function module:Execute(obby, part, data)
     local shouldX = faceOrigin or data.FaceOriginX == true
     local shouldY = faceOrigin or data.FaceOriginY == true
     
+    local shouldRunChecks = shouldY or shouldX
+    
     local angularSpeed = rad(data.AngularSpeed or defaults.AngularSpeed)
 
     local packagedData = ObbyAPI:WriteToMem(obby,"Orbiter",part.Id,
@@ -71,27 +73,36 @@ function module:Execute(obby, part, data)
             FaceOrigin = faceOrigin,
         }
     )
+    
+    @native local function process(dt)
+        local angle = packagedData.Angle + packagedData.AngularSpeed * dt
+        local position = origin.Position+ orbitX * cos(angle)+ orbitZ * sin(angle)
+        local x, y = 0, 0
+            
+        if shouldRunChecks then
+            local direction = origin.Position - position
+
+            if shouldX then
+                x = deg(atan2(
+                    direction.Y,
+                    math.sqrt(direction.X * direction.X + direction.Z * direction.Z)
+                ))
+            end
+
+            if shouldY then
+                y = deg(atan2(-direction.X, -direction.Z))
+            end
+        end
+
+        return angle, position, x, y
+    end
 
     return UpdateService.Register(function(dt)
-        local angle = packagedData.Angle + packagedData.AngularSpeed * dt
+        local angle, position, x, y = process(dt)
+
         packagedData.Angle = angle
-
-        local position = origin.Position+ orbitX * cos(angle)+ orbitZ * sin(angle)
         part.Position = position
-
-        if shouldX or shouldY then
-            local dir = (origin.Position - position).Unit
-            local x, y = 0, 0
-            
-            if shouldX then
-                x = deg(asin(clamp(dir.Y, -1, 1)))
-            end
-            if shouldY then
-                y = deg(atan2(-dir.X, -dir.Z))
-            end
-            
-            part.Orientation = Vector3_new(x,y,0)
-        end
+        if shouldRunChecks then part.Orientation = Vector3_new(x,y,0)end
     end)
 end
 

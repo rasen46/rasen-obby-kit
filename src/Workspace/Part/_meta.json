@@ -1,0 +1,21 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "Part",
+    "CFrame": {
+      "CFrame": {
+        "position": [-14.75, 0.5000019, -10.0]
+      }
+    },
+    "TopSurface": {
+      "Enum": "SurfaceType.Studs"
+    },
+    "Size": {
+      "Vector3": [140.0, 1.0, 132.0]
+    },
+    "Color": {
+      "Color3": [0.4509804, 0.4509804, 0.4509804]
+    },
+    "EditorCollapsed": true
+  }
+}

@@ -1,23 +1,22 @@
 {
   "class": "Part",
   "properties": {
-    "Name": "Part",
+    "Name": "pushable",
     "CFrame": {
       "CFrame": {
-        "position": [-27.25, 1.625, -6.125]
+        "position": [5.25, 3.0000017, -2.125]
       }
     },
     "Material": {
       "Enum": "Material.Plastic"
     },
     "Size": {
-      "Vector3": [4.0, 0.75, 4.75]
+      "Vector3": [4.0, 4.0, 4.0]
     },
     "Color": {
       "Color3": [0.99999994, 0.99999994, 0.99999994]
     },
-    "AssemblyLinearVelocity": {
-      "Vector3": [0.0, -10.0, 0.0]
-    }
+    "Anchored": false,
+    "Massless": true
   }
 }

@@ -26,7 +26,7 @@ local leg_maxDist = 1.5
 local corners = table.create(8)
 local cx, cy, cz = 0, 0, 0
 
-local module = {
+const module = {
 	Targets = {},
 	_refData = {},
 	

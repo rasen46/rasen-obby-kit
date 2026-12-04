@@ -1,0 +1,46 @@
+{
+  "class": "ParticleEmitter",
+  "properties": {
+    "Name": "ParticleEmitter",
+    "Rate": 5,
+    "Lifetime": {
+      "NumberRange": [2.0, 5.0]
+    },
+    "Speed": {
+      "NumberRange": [1.0, 5.0]
+    },
+    "SpreadAngle": {
+      "Vector2": [0.0, 180.0]
+    },
+    "Drag": 0.5,
+    "RotSpeed": {
+      "NumberRange": [-90.0, 90.0]
+    },
+    "Size": {
+      "NumberSequence": [
+        [0.0, 1.5, 0.0],
+        [1.0, 1.75, 0.0]
+      ]
+    },
+    "Transparency": {
+      "NumberSequence": [
+        [0.0, 0.0, 0.0],
+        [1.0, 1.0, 0.0]
+      ]
+    },
+    "Color": {
+      "ColorSequence": [
+        [
+          0.0,
+          [0.7490196, 0.0, 0.0]
+        ],
+        [
+          1.0,
+          [0.7490196, 0.0, 0.0]
+        ]
+      ]
+    },
+    "Texture": "/texture/6921",
+    "LightInfluence": 0
+  }
+}

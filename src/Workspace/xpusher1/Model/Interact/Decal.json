@@ -1,0 +1,10 @@
+{
+  "class": "Decal",
+  "properties": {
+    "Name": "Decal",
+    "Color3": {
+      "Color3": [0.19215687, 0.19215687, 0.19215687]
+    },
+    "Texture": "/texture/2317"
+  }
+}

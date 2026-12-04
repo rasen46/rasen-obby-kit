@@ -4,7 +4,7 @@
     "Name": "move1",
     "CFrame": {
       "CFrame": {
-        "position": [-17.75, 11.500001, -11.0]
+        "position": [-18.75, 11.500001, -11.0]
       }
     },
     "Material": {
@@ -15,6 +15,10 @@
     },
     "Color": {
       "Color3": [0.99999994, 0.99999994, 0.99999994]
-    }
+    },
+    "Transparency": 0.5,
+    "CanCollide": false,
+    "CanTouch": false,
+    "CanQuery": false
   }
 }

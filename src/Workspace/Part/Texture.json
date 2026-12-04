@@ -1,0 +1,16 @@
+{
+  "class": "Texture",
+  "properties": {
+    "Name": "Texture",
+    "Color3": {
+      "Color3": [0.53333336, 0.5254902, 0.5254902]
+    },
+    "Face": {
+      "Enum": "NormalId.Top"
+    },
+    "Texture": "/texture/6916",
+    "Transparency": 0.5,
+    "StudsPerTileU": 8,
+    "StudsPerTileV": 8
+  }
+}

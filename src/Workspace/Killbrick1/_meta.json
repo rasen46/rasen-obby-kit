@@ -4,14 +4,18 @@
     "Name": "Killbrick1",
     "CFrame": {
       "CFrame": {
-        "position": [30.5, 1.5000019, 6.5]
+        "position": [29.25, 1.5000019, 10.0]
       }
     },
     "Material": {
       "Enum": "Material.Grass"
     },
+    "Size": {
+      "Vector3": [4.0, 1.0, 4.0]
+    },
     "Color": {
       "Color3": [0.003921569, 0.5764706, 0.09019608]
-    }
+    },
+    "EditorCollapsed": true
   }
 }

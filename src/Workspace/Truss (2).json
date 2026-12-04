@@ -1,20 +1,21 @@
 {
   "class": "Part",
   "properties": {
-    "Name": "Part",
+    "Name": "Truss",
     "CFrame": {
       "CFrame": {
-        "position": [-15.749992, 0.5000019, -10.5]
+        "position": [10.0, 16.000002, 47.0]
       }
     },
     "Material": {
       "Enum": "Material.Plastic"
     },
+    "Truss": true,
     "Size": {
-      "Vector3": [138.00002, 1.0, 131.0]
+      "Vector3": [2.0, 2.0, 14.0]
     },
     "Color": {
-      "Color3": [0.4509804, 0.4509804, 0.4509804]
+      "Color3": [1.0, 1.0, 1.0]
     }
   }
 }

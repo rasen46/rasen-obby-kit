@@ -1,6 +1,4 @@
 {
   "class": "StarterGui",
-  "properties": {
-    "EditorCollapsed": true
-  }
+  "properties": {}
 }

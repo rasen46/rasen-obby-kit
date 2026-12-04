@@ -1,4 +1,3 @@
-
 local entries = {}
 local nextId = 0
 
@@ -96,7 +95,7 @@ function module.Step(dt : number, osNow : number)
         end
     end
     
-    --print(#entries)
+    -- print(#entries)
 end
 
 return module

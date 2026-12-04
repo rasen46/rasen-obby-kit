@@ -4,7 +4,7 @@
     "Name": "Interact",
     "CFrame": {
       "CFrame": {
-        "position": [-9.75, 3.500002, 5.5]
+        "position": [-10.75, 3.500002, 5.5]
       }
     },
     "Material": {
@@ -33,7 +33,6 @@
     },
     "Color": {
       "Color3": [0.99999994, 0.99999994, 0.99999994]
-    },
-    "EditorCollapsed": true
+    }
   }
 }

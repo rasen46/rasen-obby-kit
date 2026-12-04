@@ -49,9 +49,9 @@ function module.Init()
     end, -9)
 end
 
-@[deprecated {
-     reason = "Vortex handles welding in their physics engine now, using this function is highly discouraged, as it is much less performant" 
-}] function module:Execute(obby, index, part)
+function module:Execute(obby, index, part)
+    warn("Vortex handles welding in their physics engine now, using this 'part type' is highly discouraged, as it is much less performant")
+    
     local welds = currentWelds
     if not welds then
         welds = ObbyAPI:GetFromMem(obby, "PlayerWeld", "Main")
