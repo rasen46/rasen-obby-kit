@@ -55,11 +55,13 @@ local module = {
 
 local templates = {}
 
-function module.execute()
+function module.Init()
     PlayerService = module.Packages.PlayerService
     SettingsAPI = module.Packages.SettingsAPI
-    module.KitUI = PlayerService.PlayerGui._rokGuiMain
-    
+end
+
+function module.execute()
+    module.KitUI = PlayerService.PlayerGui:WaitForChild("_rokGuiMain")
     kitUI = module.KitUI
     
     local templatesFolder = kitUI.Templates

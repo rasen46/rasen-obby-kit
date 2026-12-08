@@ -69,6 +69,9 @@ function module.Init()
     local player = Players.LocalPlayer
     local char = player.Character or player.CharacterAdded:Wait()
     
+    module.PlayerInstance = player
+    module.PlayerGui = player.PlayerGui
+    
     local hum = char:FindFirstChildOfClass("Humanoid")
     local HRP = char:FindFirstChild("HumanoidRootPart")
     local cam = workspace.CurrentCamera
@@ -165,16 +168,13 @@ end
 
 function module.execute(refData)
     if not refData then
-        local player = Players.LocalPlayer
-        local character = player.Character or player.CharacterAdded:Wait()
-
-        module.PlayerInstance = player
+        local character = module.PlayerInstance.Character or module.PlayerInstance.CharacterAdded:Wait()
+        
         module.Character = character
         module.Humanoid = character:FindFirstChildOfClass("Humanoid")
         module.HRP = character:FindFirstChild("HumanoidRootPart")
         module.Velocity = Vector3_zero
         module.RotationVelocity = Vector3_zero
-        module.PlayerGui = player:WaitForChild("PlayerGui")
         module.Camera = workspace.CurrentCamera
         module.MoveDirection = Vector3_zero
     end

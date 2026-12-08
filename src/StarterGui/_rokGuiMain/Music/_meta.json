@@ -18,6 +18,7 @@
     },
     "ResampleMode": {
       "Enum": "ResamplerMode.Pixelated"
-    }
+    },
+    "EditorCollapsed": true
   }
 }
