@@ -17,18 +17,15 @@ function module:Execute(obby, part, data)
 		error("Got 'nil' for data for " .. part.Name)
 	end
 
-	local packagedData = ObbyAPI:WriteToMem(obby, "Damagers", part.Id, {
-	    
-	})
+	local packagedData = ObbyAPI:WriteToMem(obby, "Damagers", part.Id, {})
 
 	local connection = UpdateService.Register(function(dt)
 		if not part then
 			return
 		end
-		
 	end)
 
 	return connection
 end
 
-return module
+return module

@@ -11,6 +11,7 @@
     "AnchorPoint": {
       "Vector2": [0.0, 1.0]
     },
+    "LayoutOrder": 1,
     "BackgroundTransparency": 1,
     "EditorCollapsed": true
   }

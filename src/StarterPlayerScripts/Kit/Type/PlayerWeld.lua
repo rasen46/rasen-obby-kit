@@ -20,7 +20,8 @@ function module.Init()
     PlayerService = module.Packages.PlayerService
 
     UpdateService.Register(function()
-        local list = currentWeldsand currentWelds.Instance
+        local list = currentWelds
+and currentWelds.Instance
         if not list or #list == 0 then return end
         
         local part = currentPart
@@ -44,7 +45,8 @@ function module.Init()
         local currentCf = part.CFrame
         if currentCf == lastCf then return end
 
-        PlayerService.Targets.TargetCFrame =currentCf:ToWorldSpace(lastCf:ToObjectSpace(PlayerService.Targets.TargetCFrame))
+        PlayerService.Targets.TargetCFrame =
+currentCf:ToWorldSpace(lastCf:ToObjectSpace(PlayerService.Targets.TargetCFrame))
         lastCf = currentCf
     end, -9)
 end

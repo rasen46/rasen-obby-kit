@@ -5,6 +5,7 @@
     "Size": {
       "UDim2": [1.0, 0, 0.0, 30]
     },
+    "LayoutOrder": 2,
     "Text": "Memory: 67 mb"
   }
 }

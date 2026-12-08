@@ -8,7 +8,6 @@
     "BackgroundTransparency": 1,
     "AutomaticSize": {
       "Enum": "AutomaticSize.X"
-    },
-    "EditorCollapsed": true
+    }
   }
 }

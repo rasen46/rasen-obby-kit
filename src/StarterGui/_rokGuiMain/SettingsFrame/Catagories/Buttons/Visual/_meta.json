@@ -13,6 +13,7 @@
     "TextScaled": true,
     "Font": {
       "Enum": "Font.Mono"
-    }
+    },
+    "EditorCollapsed": true
   }
 }

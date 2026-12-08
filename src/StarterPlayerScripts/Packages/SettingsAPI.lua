@@ -56,6 +56,7 @@ local module = {
 				Options = {
 					{ Name = "Music Volume", Type = "Value", Range = { 0, 200 } },
 					{ Name = "SFX Volume", Type = "Value", Range = { 0, 200 } },
+					{ Name = "Smooth transitions", Type = "Switch" },
 				},
 			},
 		},
@@ -66,31 +67,9 @@ local module = {
 			{
 				Name = "Tools",
 				Options = {
+				    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
 					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" }, -- stop here
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-										{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-										{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-										{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
 					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
 					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
 					{ Name = "Increase noclip speed", Type = "Input" },
@@ -128,11 +107,11 @@ local module = {
 			{ "©" },
 		},
 		["Audio"] = {
-			{ 100, 100 },
+			{ 100, 100, "®" },
 		},
 		["Keybinds"] = {
 			{ "E" },
-			{ "F", "R", "V", "M", "N", "B", "C" },
+			{ "One", "Two", "F", "R", "V", "M", "N", "B", "C" },
 		},
 		["Tools"] = {
 		    {"®", "®", "®", "®", "®", "®"},
@@ -307,13 +286,19 @@ function constructors.Switch(row, opt, path)
 	local function render()
 		isOn = module.get(unpack(path)) == true
 		
-	    local tween1 = TweenService:Create(indicator, TweenInfo.new(0.2), {Position = isOn and UDim2.fromScale(0.75,0.5) or UDim2.fromScale(0,0.5)})
-	    local tween2 = TweenService:Create(row.Interact, TweenInfo.new(0.2), {BackgroundColor3 = isOn and Color3.fromRGB(7, 221, 39) or Color3.fromRGB(225, 4, 4)})
-	    local tween3 = TweenService:Create(row.Interact.UIStroke, TweenInfo.new(0.2), {Color = isOn and Color3.fromRGB(16, 94, 2) or Color3.fromRGB(113, 0, 0)})
+		if module.get("Visual", 2, 1) then
+		    indicator.Position = isOn and UDim2.fromScale(0.75,0.5) or UDim2.fromScale(0,0.5)
+		    row.Interact.BackgroundColor3 = isOn and Color3.fromRGB(7, 221, 39) or Color3.fromRGB(225, 4, 4)
+    	    row.Interact.UIStroke.Color = isOn and Color3.fromRGB(16, 94, 2) or Color3.fromRGB(113, 0, 0)
+	    else
+    	    local tween1 = TweenService:Create(indicator, TweenInfo.new(0.2), {Position = isOn and UDim2.fromScale(0.75,0.5) or UDim2.fromScale(0,0.5)})
+    	    local tween2 = TweenService:Create(row.Interact, TweenInfo.new(0.2), {BackgroundColor3 = isOn and Color3.fromRGB(7, 221, 39) or Color3.fromRGB(225, 4, 4)})
+    	    local tween3 = TweenService:Create(row.Interact.UIStroke, TweenInfo.new(0.2), {Color = isOn and Color3.fromRGB(16, 94, 2) or Color3.fromRGB(113, 0, 0)})
 		
-		tween3:Play()
-		tween2:Play()
-		tween1:Play()
+    		tween3:Play()
+    		tween2:Play()
+    		tween1:Play()
+		end
 	end
 	
 	toggle.Activated:Connect(function()
@@ -365,8 +350,6 @@ function constructors.Value(row, opt, path)
 				    lastp = a
 				    playInteractSound({PlaybackSpeed = math.clamp(a + 0.5, 0.5, 2)})
 				end
-				
-				print(a)
 			end
 		end)
 		

@@ -5,12 +5,21 @@ local TimerService
 local UIService
 
 local defaults = {
+    Duration = 1,
+    
+	ActivateOnPlayer = true,
+	ActivateOnPart = true,
+	ActivateOnClick = false,
+	ActivateOnKey = false,
+	
+	ActivateOnKeyDistance = 10,
+    
 	Tweens = {
 		Duration = 0.2,
 		EasingDirection = "out",
 		EasingExponent = 2,
 		Settings = {
-			ApplyNonFloats = false,
+			ApplyNonFloatsNow = false,
 		}
 	},
 	Timers = {
@@ -171,7 +180,7 @@ local function setupTween(settings, shared, fallback)
 		),
 		EasingExponent = def(settings.EasingExponent, def(shared.EasingExponent, defaults.Tweens.EasingExponent)),
 		EasingStyle = def(settings.EasingStyle, fallback.EasingStyle),
-		Settings = ef(settings.Settings, fallback.Settings)
+		Settings = def(settings.Settings, fallback.Settings)
 	}
 end
 
@@ -394,7 +403,14 @@ function module:Execute(obby, part, data)
 	end
 
 	local packagedData = ObbyAPI:WriteToMem(obby, "Button", part.Id, {
-		Duration = def(data.Duration, 1),
+	    ActivateOnPlayer = def(data.ActivateOnPlayer, defaults.ActivateOnPlayer),
+		ActivateOnPart = def(data.ActivateOnPart, defaults.ActivateOnPart),
+		ActivateOnClick = def(data.ActivateOnClick, defaults.ActivateOnClick),
+		ActivateOnKey = def(data.ActivateOnKey, defaults.ActivateOnKey),
+		
+		ActivateOnKeyDistance = def(data.ActivateOnKeyDistance, defaults.ActivateOnKeyDistance),
+		
+		Duration = def(data.Duration, defaults.Duration),
 
 		TweenIn = setupTween(data.TweenIn, data.Tween),
 		TweenOut = setupTween(data.TweenOut, data.Tween),

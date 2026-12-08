@@ -1,3 +1,5 @@
+--here ya go -laminar :DDDDD
+
 local ObbyAPI
 local UpdateService
 local PlayerService
@@ -401,7 +403,8 @@ function module:Execute(obby, groupName, groupData)
 		end
 
 		local curPlayerPos = PlayerService.Character:GetPivot().Position
-		local targetPush =getPush(pusher, currentTangent, halfSize, rangeSq, MIN_DOT, PlayerService.MoveDirection, curPlayerPos)
+		local targetPush =
+getPush(pusher, currentTangent, halfSize, rangeSq, MIN_DOT, PlayerService.MoveDirection, curPlayerPos)
 
 		curPush = approach(curPush, targetPush, INPUT_SMOOTHING * dt)
 
@@ -431,7 +434,8 @@ function module:Execute(obby, groupName, groupData)
 			dist = nextDistance
 		end
 
-		currentPosition, currentTangent, pointIndex =getPointAt(gotPoints, lengths, tangents, invLengths, total, dist, pointIndex)
+		currentPosition, currentTangent, pointIndex =
+getPointAt(gotPoints, lengths, tangents, invLengths, total, dist, pointIndex)
 
 		if rotationCfg[1] or rotationCfg[2] then
 			local x, y = getOrientation(currentTangent, rotationCfg)
@@ -445,4 +449,4 @@ function module:Execute(obby, groupName, groupData)
 	return connection
 end
 
-return module
+return module

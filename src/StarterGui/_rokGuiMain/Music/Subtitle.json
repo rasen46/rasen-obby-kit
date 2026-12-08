@@ -1,0 +1,17 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "Subtitle",
+    "Position": {
+      "UDim2": [1.0, 10, 0.7, 0]
+    },
+    "Size": {
+      "UDim2": [3.0, 0, 0.3, 0]
+    },
+    "BackgroundTransparency": 1,
+    "Text": "by: theres goop in my soup",
+    "TextXAlignment": {
+      "Enum": "TextXAlignment.Left"
+    }
+  }
+}

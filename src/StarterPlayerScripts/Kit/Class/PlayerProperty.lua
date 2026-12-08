@@ -31,4 +31,4 @@ function module:Execute(obby, part, data)
 	return connection
 end
 
-return module
+return module

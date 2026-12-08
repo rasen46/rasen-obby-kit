@@ -16,15 +16,15 @@ function module:Execute(obby, index, part)
 	if not part then
 		error("Got 'nil' for when attempting to retrieve part!")
 	end
-	
+
 	part.Parent = nil
-	
+
 	local packagedData = ObbyAPI:WriteToMem(obby, "Desync", part.Id, {
-	    Original = part
+		Original = part,
 	})
-	
+
 	local newPart = part:Clone()
 	newPart.Parent = workspace
 end
 
-return module
+return module

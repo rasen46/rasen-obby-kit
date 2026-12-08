@@ -1,7 +1,6 @@
 {
   "class": "Model",
   "properties": {
-    "Name": "xpusher",
-    "EditorCollapsed": true
+    "Name": "xpusher"
   }
 }

@@ -3,16 +3,18 @@ local UpdateService
 local PlayerService
 
 local defaults = {
-    Tweens = {
-        Duration = 0.5,
-        EasingDirection = "out",
-        EasingExponent = 2
-    },
+    Duration = 0,
+    
+    ActivateOnPlayer = true,
+	ActivateOnPart = true,
+	ActivateOnClick = false,
+	ActivateOnKey = false,
+    
     TargetProperties = {
         Size = Vector3.new(4,4,4), 
         Anchored = false, 
     },
-    Duration = 0,
+    
     ShowOnionskin = true,
     OnionskinProperties = {
         Transparency = 0.5,
@@ -22,6 +24,13 @@ local defaults = {
         CastShadow = false,
         Anchored = true,
     },
+    
+    Tweens = {
+        Duration = 0.5,
+        EasingDirection = "out",
+        EasingExponent = 2
+    },
+
     Timers = {
 		Containers = {
 			Frame = {

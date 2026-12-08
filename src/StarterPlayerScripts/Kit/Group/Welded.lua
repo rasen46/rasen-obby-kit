@@ -70,4 +70,4 @@ function module:Execute(obby, groupName, model)
     end, -1)
 end
 
-return module
+return module

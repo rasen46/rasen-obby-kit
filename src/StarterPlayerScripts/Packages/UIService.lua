@@ -2,6 +2,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local PlayerService
+local SettingsAPI
 local kitUI
 
 local guiProperties = {
@@ -47,6 +48,7 @@ end
 local module = {
     Packages = {
         PlayerService = false,
+        SettingsAPI = false,
     },
     KitUI = false
 }
@@ -55,6 +57,7 @@ local templates = {}
 
 function module.execute()
     PlayerService = module.Packages.PlayerService
+    SettingsAPI = module.Packages.SettingsAPI
     module.KitUI = PlayerService.PlayerGui._rokGuiMain
     
     kitUI = module.KitUI
@@ -72,12 +75,14 @@ function module.execute()
     
     local startTime = os.clock()
     local keyOverlay = kitUI.BottomTools.KeyOverlay
+    local PStats = kitUI.BottomTools.PStats
     local timer = kitUI.ReservedContainer.Timer
     
     local toListen = {}
     local previousStates = {}
     local original = {}
     local keyChildren = keyOverlay:GetDescendants()
+    local uiScales = {}
 
     for _, gotChild in ipairs(keyChildren) do
         if gotChild:IsA("TextLabel") then
@@ -93,6 +98,12 @@ function module.execute()
         end
     end
     
+    for _, uiScale in ipairs(kitUI:GetDescendants()) do
+        if uiScale:IsA("UIScale") then
+            uiScales[#uiScales + 1] = uiScale
+        end
+    end
+    
     local function darken(c, f)
     	local s = math.clamp(1 - f, 0, 1)
     	return Color3.new(c.R * s, c.G * s, c.B * s)
@@ -104,8 +115,15 @@ function module.execute()
             Size = active and original[TextL.Id].Size - UDim2.fromScale(0.025,0.025) or original[TextL.Id].Size,
         }
         
-        local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
-        TweenService:Create(TextL, tweenInfo, Targets):Play()
+        if SettingsAPI.get("Visual", 2, 1) then
+            for prop, val in pairs(Targets) do
+                TextL.BackgroundColor3 = active and darken(original[TextL.Id].BackgroundColor3, 0.5) or original[TextL.Id].BackgroundColor3
+                TextL.Size = original[TextL.Id].Size
+            end
+        else
+            local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+            TweenService:Create(TextL, tweenInfo, Targets):Play()
+        end
     end
     
     RunService.RenderStepped:Connect(function()
@@ -133,9 +151,29 @@ function module.execute()
                 math.clamp(mDelta.Y,-keyOverlay.Mouse.Display.AbsoluteSize.Y/2, keyOverlay.Mouse.Display.AbsoluteSize.Y/2)
             )
         end
+        
+        local v1, v2, v3, v4 = SettingsAPI.get("Visual", 1, 1)/100, SettingsAPI.get("Visual", 1, 2), SettingsAPI.get("Visual", 1, 3), SettingsAPI.get("Visual", 1, 4)
+        if v1 ~= uiScales[1].Scale then
+            for i=1, #uiScales do
+                uiScales[i].Scale = v1
+            end
+        end
+        
+        if v2 ~= PStats.Visible then
+            PStats.Visible = v2
+        end
+        
+        if v3 ~= keyOverlay.Visible then
+            keyOverlay.Visible = v3
+        end
+        
+        if v4 ~= timer.Visible then
+            timer.Visible = v4
+        end
     end)
 end
-
+
+
 function module.GetTemplate(EType, cfg)
     local template = templates[EType]
 

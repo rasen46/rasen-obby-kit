@@ -6,10 +6,22 @@ local UIService
 local PlayerService
 
 local defaults = {
+    Duration = 1,
+    
+    ActivateOnPlayer = true,
+	ActivateOnPart = true,
+	ActivateOnClick = false,
+	ActivateOnKey = false,
+	
+	ActivateOnKeyDistance = 10,
+    
 	Tweens = {
 		Duration = 0.2,
 		EasingDirection = "out",
 		EasingExponent = 2,
+		Settings = {
+			ApplyNonFloatsNow = false,
+		}
 	},
 	Timers = {
 		Containers = {
@@ -396,14 +408,14 @@ function module:Execute(obby, part, data)
 	end
 
 	local packagedData = ObbyAPI:WriteToMem(obby, "Button", part.Id, {
-		Duration = def(data.Duration, 1),
+		Duration = def(data.Duration, defaults.Duration),
 		
-		ActivateOnPlayer = if data.ActivateOnPlayer ~= nil then data.ActivateOnPlayer else true,
-		ActivateOnPart = if data.ActivateOnPart ~= nil then data.ActivateOnPart else true,
-		ActivateOnClick = if data.ActivateOnClick ~= nil then data.ActivateOnClick else false,
-		ActivateOnKey = if data.ActivateOnKey ~= nil then data.ActivateOnKey else false,
+	    ActivateOnPlayer = def(data.ActivateOnPlayer, defaults.ActivateOnPlayer),
+		ActivateOnPart = def(data.ActivateOnPart, defaults.ActivateOnPart),
+		ActivateOnClick = def(data.ActivateOnClick, defaults.ActivateOnClick),
+		ActivateOnKey = def(data.ActivateOnKey, defaults.ActivateOnKey),
 		
-		ActivateOnKeyDistance = data.ActivateOnKeyDistance or 10,
+		ActivateOnKeyDistance = def(data.ActivateOnKeyDistance, defaults.ActivateOnKeyDistance),
 
 		TweenIn = setupTween(data.TweenIn, data.Tween),
 		TweenOut = setupTween(data.TweenOut, data.Tween),

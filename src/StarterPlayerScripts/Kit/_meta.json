@@ -1,6 +1,7 @@
 {
   "class": "Model",
   "properties": {
-    "Name": "Kit"
+    "Name": "Kit",
+    "EditorCollapsed": true
   }
 }

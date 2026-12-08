@@ -1,0 +1,25 @@
+{
+  "class": "TextLabel",
+  "properties": {
+    "Name": "Credits",
+    "Position": {
+      "UDim2": [0.0, 0, 1.0, 0]
+    },
+    "Size": {
+      "UDim2": [1.0, 0, 0.0, 40]
+    },
+    "AnchorPoint": {
+      "Vector2": [0.0, 1.0]
+    },
+    "BackgroundTransparency": 1,
+    "Text": "rasen's obby kit</br>v1.0.101 dev build",
+    "TextSize": 12,
+    "TextXAlignment": {
+      "Enum": "TextXAlignment.Left"
+    },
+    "TextYAlignment": {
+      "Enum": "TextYAlignment.Bottom"
+    },
+    "RichText": true
+  }
+}

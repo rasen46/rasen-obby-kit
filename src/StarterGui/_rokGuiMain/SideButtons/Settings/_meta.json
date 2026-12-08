@@ -21,7 +21,8 @@
     },
     "ResampleMode": {
       "Enum": "ResamplerMode.Pixelated"
-    }
+    },
+    "EditorCollapsed": true
   },
   "attributes": {
     "Tooltip": "Settings"
