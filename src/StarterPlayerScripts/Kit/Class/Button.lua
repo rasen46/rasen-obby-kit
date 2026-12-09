@@ -154,20 +154,6 @@ local function def(value, fallback)
 	return value
 end
 
-local function isProperty(prop, target, breakScript)
-	local ok, err = xpcall(function()
-		target[prop] = target[prop]
-	end, function(err)
-		return tostring(err) or "error"
-	end)
-
-	if not ok and breakScript then
-		error(err)
-	end
-
-	return ok
-end
-
 local function setupTween(settings, shared, fallback)
 	settings = settings or {}
 	shared = shared or {}

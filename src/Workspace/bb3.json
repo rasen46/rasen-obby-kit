@@ -7,9 +7,6 @@
         "position": [29.25, 4.000002, -24.0]
       }
     },
-    "Material": {
-      "Enum": "Material.Plastic"
-    },
     "Size": {
       "Vector3": [4.0, 6.0, 4.0]
     },

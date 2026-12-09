@@ -12,6 +12,14 @@ local defaults = {
     
     TargetProperties = {
         Size = Vector3.new(4,4,4), 
+        Color = Color3.fromRGB(255, 255, 255),
+        Material = Enum.Material.Smooth,
+        Shape = Enum.PartType.Block,
+        Truss = false,
+        CanCollide = true,
+        CanTouch = true,
+        CanQuery = true,
+        CastShadow = true,
         Anchored = false, 
     },
     
@@ -162,6 +170,15 @@ local function def(value, fallback)
 	return value
 end
 
+local function merge(ref, override)
+	local result = table.clone(ref)
+	for i, v in pairs(override or {}) do
+		result[i] = v
+	end
+
+	return result
+end
+
 local function setupTween(settings, shared, fallback)
 	settings = settings or {}
 	shared = shared or {}
@@ -199,15 +216,6 @@ local function setupGui(cfg, EType, part)
 
 	local textDefaults = defaults.Timers.Text
 	local containerDefaults = defaults.Timers.Containers[containerClass]
-
-	local function merge(base, override)
-		local out = table.clone(base)
-		for k, v in pairs(override or {}) do
-			out[k] = v
-		end
-
-		return out
-	end
 
 	local containerTweens = defaults.Timers.ContainerTweens[containerClass] or {}
     local userContainer = cfg.Container or {}
@@ -391,11 +399,24 @@ function module.Init()
 end
 
 function module:Activate(cfg)
-
+    self:Deactivate(cfg)
+    
+    local newPart = Instance.new("Part")
+    
+    for propName, value in pairs(cfg.TargetProperties) do
+        newPart[propName] = value
+    end
+    
+    newPart.Position = cfg.TargetPosition.Position
+    newPart.Parent = workspace
+    cfg.CurrentInstance = newPart
 end
 
 function module:Deactivate(cfg)
-
+    if cfg.CurrentInstance and cfg.CurrentInstance:IsA("Part") then
+        cfg.CurrentInstance:Destroy()
+        cfg.CurrentInstance = false
+    end
 end
 
 function module:Execute(obby, part, data)
@@ -418,6 +439,8 @@ function module:Execute(obby, part, data)
 	    
 		TweenIn = setupTween(data.TweenIn, data.Tween),
 		TweenOut = setupTween(data.TweenOut, data.Tween),
+		
+		CurrentInstance = false,
 		
 		Tweens = {}
 	})
@@ -450,6 +473,19 @@ function module:Execute(obby, part, data)
 		end
 		
 	end)
+	
+	if packagedData.ShowOnionskin then
+	    local newPart = Instance.new("Part")
+	    
+	    local partProps = merge(packagedData.TargetProperties, packagedData.OnionskinProperties)
+	    
+        for propName, value in pairs(partProps) do
+            newPart[propName] = value
+        end
+        
+        newPart.CFrame = packagedData.TargetPosition.CFrame
+        newPart.Parent = workspace
+	end
 
 	return connection, tID, teID
 end

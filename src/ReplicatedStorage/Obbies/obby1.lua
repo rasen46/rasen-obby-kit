@@ -73,7 +73,11 @@ local obbyData = {
 					},
 				},
 			},
-			Spawner = {},
+			Spawner = {
+			    [workspace.spawner] = {
+			        TargetPosition = workspace.spawnerTarget
+			    }
+			},
 			Morpher = {},
 			Button = {
 				[workspace.button] = {
