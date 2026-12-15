@@ -2,6 +2,7 @@
   "class": "Workspace",
   "properties": {
     "ReplicationRate": 60,
-    "ProjectId": "ae40589e30a490813686019b38d2f583"
+    "ProjectId": "ae40589e30a490813686019b38d2f583",
+    "EditorCollapsed": true
   }
 }

@@ -73,7 +73,26 @@ local obbyData = {
 					},
 				},
 			},
-			Spawner = {},
+			Spawner = {
+			    [workspace.spawner] = {
+			        TargetPosition = workspace.spawnerTarget
+			    },
+			    [workspace.spawner1] = {
+			        TargetPosition = workspace.spawnerTarget1,
+			        TargetProperties = {
+			            Shape = Enum.PartType.Ball,
+			            Color = Color3.new(0,1,0),
+			        }
+			    },
+			    [workspace.spawner2] = {
+			        TargetPosition = workspace.spawnerTarget2,
+			        TargetProperties = {
+			            Shape = Enum.PartType.Wedge,
+			            Color = Color3.new(0,0,1),
+			        },
+			        ShowOnionskin = false
+			    }
+			},
 			Morpher = {},
 			Button = {
 				[workspace.button] = {

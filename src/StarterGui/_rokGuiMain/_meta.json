@@ -2,6 +2,8 @@
   "class": "ScreenGui",
   "properties": {
     "Name": "_rokGuiMain",
-    "ResetOnSpawn": false
+    "Enabled": false,
+    "ResetOnSpawn": false,
+    "EditorCollapsed": true
   }
 }
