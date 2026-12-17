@@ -30,7 +30,8 @@ function module:Execute(obby, part, data)
 
     local axisX, axisY, axisZ = axis.X, axis.Y, axis.Z
     local offsetX, offsetY, offsetZ = offset.X, offset.Y, offset.Z
-
+
+
     local packagedData = ObbyAPI:WriteToMem(obby, "Spinner", part.Id, {
         Axis = axis,
         AxisOffset = offset,

@@ -75,6 +75,65 @@ local module = {
 					{ Name = "Increase noclip speed", Type = "Input" },
 					{ Name = "Increase noclip speed", Type = "Input" },
 					{ Name = "Reset noclip speed", Type = "Input" },
+<<<<<<< HEAD
+=======
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+									    { Name = "Toggle Noclip", Type = "Input" },
+				    { Name = "Toggle/Activate Heal", Type = "Input" },
+					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Increase noclip speed", Type = "Input" },
+					{ Name = "Reset noclip speed", Type = "Input" },
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 				},
 			},
 		},
@@ -211,6 +270,10 @@ local function playInteractSound(cfg)
     end
     
     newInteractSound:Play()
+<<<<<<< HEAD
+=======
+    print("i am sounding")
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 end
 
 local function selectGroup(category, groupIndex, overrideChecks)

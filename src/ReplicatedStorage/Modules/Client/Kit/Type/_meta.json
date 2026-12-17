@@ -1,6 +1,11 @@
 {
   "class": "Folder",
   "properties": {
+<<<<<<< HEAD
     "Name": "Type"
+=======
+    "Name": "Type",
+    "EditorCollapsed": true
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
   }
 }

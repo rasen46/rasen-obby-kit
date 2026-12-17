@@ -2,12 +2,18 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local PlayerService
+<<<<<<< HEAD
 local UpdateService
 local SettingsAPI
 local kitUI
 
 local currentThread
 
+=======
+local SettingsAPI
+local kitUI
+
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 local guiProperties = {
     TextColor3 = true,
     TextTransparency = true,
@@ -52,7 +58,10 @@ local module = {
     Packages = {
         PlayerService = false,
         SettingsAPI = false,
+<<<<<<< HEAD
         UpdateService = false,
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     },
     KitUI = false
 }
@@ -62,6 +71,7 @@ local templates = {}
 function module.Init()
     PlayerService = module.Packages.PlayerService
     SettingsAPI = module.Packages.SettingsAPI
+<<<<<<< HEAD
     UpdateService = module.Packages.UpdateService
 end
 
@@ -70,6 +80,11 @@ function module.execute()
         currentThread:Disconnect()
     end
     
+=======
+end
+
+function module.execute()
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     module.KitUI = PlayerService.PlayerGui:WaitForChild("_rokGuiMain")
     kitUI = module.KitUI
     
@@ -137,7 +152,11 @@ function module.execute()
         end
     end
     
+<<<<<<< HEAD
     currentThread = UpdateService.Register(function()
+=======
+    RunService.RenderStepped:Connect(function()
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
         if timer.Visible then
             timer.TextLabel.Text = format(os.clock() - startTime)
         end

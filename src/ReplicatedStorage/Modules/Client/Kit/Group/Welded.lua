@@ -53,7 +53,11 @@ function module:Execute(obby, groupName, model)
         lastPos = rootCF
     })
 
+<<<<<<< HEAD
     return UpdateService.Register(function()
+=======
+    UpdateService.Register(function()
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
         local currentCF = packagedData.PrimaryPart.CFrame
 
         if packagedData.lastPos == currentCF then

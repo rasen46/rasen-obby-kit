@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 --[[
             /$$$$$$  /$$   /$$
            /$$__  $$| $$  /$$/
@@ -12,6 +13,8 @@ v1.2 - stable
 
 ]]
 
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -19,7 +22,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Loader
 local UpdateService
 local PlayerService
+<<<<<<< HEAD
 local ObbyAPI
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 local Debugger
 
 local function execute(folderName)
@@ -50,14 +56,21 @@ local module = {
 	_LoadedObbies = {},
 
 	_KitDetails = {
+<<<<<<< HEAD
 		Version = "1.0.0 alpha (private)",
+=======
+		Version = "1.0.67 indev (private)",
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 	},
 
 	Packages = {
 		PlayerService = false,
 		UpdateService = false, 
 		Debugger = false,
+<<<<<<< HEAD
 		ObbyAPI = false,
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 	},
 
 	_Booted = false,
@@ -69,7 +82,10 @@ function module.Init()
 	UpdateService = Packages.UpdateService
 	PlayerService = Packages.PlayerService
 	Debugger = Packages.Debugger
+<<<<<<< HEAD
 	ObbyAPI = Packages.ObbyAPI
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 end
 
 function module.Boot(ModuleLoader)
@@ -100,8 +116,11 @@ function module.Boot(ModuleLoader)
 end
 
 function module:InitNew(obbyData)
+<<<<<<< HEAD
     print(`[ROK/Main/INFO] attempting to boot {obbyData._meta.Name} with kit version {module._KitDetails.Version}`)
     
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     if type(obbyData) ~= "table" then
         return error("[ROK/Main] Invalid obby data")
     elseif type(obbyData._meta) ~= "table" then
@@ -116,6 +135,7 @@ function module:InitNew(obbyData)
 	local obbyName = metadata.Name
 
 	if metadata.WarnIncompatitbility and metadata.BuildVersion ~= module._KitDetails.Version then
+<<<<<<< HEAD
 		warn(`[ROK/Main/WARN] {obbyName} expects version {tostring(metadata.BuildVersion)}, got {module._KitDetails.Version}`)
 		warn("[ROK/Main/WARN] pls do not report any bugs, as you are running mismatched versions!")
 	end
@@ -124,6 +144,14 @@ function module:InitNew(obbyData)
 
 	if module._LoadedObbies[obbyName] then
 		warn(`[ROK/Main/WARN] Duplicate obby loaded: {obbyName}, haulting further execution`)
+=======
+		warn(`[ROK/Main] {obbyName} expects version {tostring(metadata.BuildVersion)}, got {module._KitDetails.Version}`)
+		warn("[ROK/Main] do not report any bugs related to issues, as you are running incompatitble obbies!")
+	end
+
+	if module._LoadedObbies[obbyName] then
+		warn("[ROK/Main] Duplicate obby loaded:", obbyName)
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 		return false
 	end
 
@@ -134,6 +162,7 @@ function module:InitNew(obbyData)
 		_mem = {},
 		_Connections = {},
 	}
+<<<<<<< HEAD
 	
 	local function registerClass(cM, oN, p, at)
 	    if cM.Execute and typeof(cM.Execute) == "function" then
@@ -145,6 +174,8 @@ function module:InitNew(obbyData)
             }
 	    end
     end
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 
 	local success, result = xpcall(function()
 		for _, CEntries in obbyData.src do
@@ -154,12 +185,17 @@ function module:InitNew(obbyData)
 
 				if shouldExecute then
 					for PartReference, PartAttributes in CAttributes do
+<<<<<<< HEAD
 						registerClass(ClassModule, obbyName, PartReference, PartAttributes)
+=======
+						ClassModule:Execute(obbyName, PartReference, PartAttributes)
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 					end
 				end
 			end
 		end
 	end, function(err)
+<<<<<<< HEAD
 		return tostring(err) or "error was thrown during initalization, unknown error"
 	end)
 
@@ -170,11 +206,20 @@ function module:InitNew(obbyData)
     end
     
     print("[ROK/Main/INFO] all requirements passed and no errors appeared during initalization; glhf!")
+=======
+		return tostring(err) or "error"
+	end)
+
+	if not success then 
+		return error(result)
+	end
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 
 	return true
 end
 
 function module:Deinit(obbyName)
+<<<<<<< HEAD
     local loaded = self._LoadedObbies[obbyName]
 
     if not loaded then
@@ -200,6 +245,24 @@ function module:Deinit(obbyName)
     self._LoadedObbies[obbyName] = nil
 
     return true
+=======
+	local loaded = self._LoadedObbies[obbyName]
+
+	if not loaded then
+		return false
+	end
+
+	for _, connection in ipairs(loaded._Connections) do
+		connection:Disconnect()
+	end
+
+	table.clear(loaded._Connections)
+	table.clear(loaded._mem)
+
+	self._LoadedObbies[obbyName] = nil
+
+	return true
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 end
 
 return module

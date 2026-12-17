@@ -62,7 +62,10 @@ function module:Execute(obby, part, data)
     
     local angularSpeed = rad(data.AngularSpeed or defaults.AngularSpeed)
 
-    local packagedData = ObbyAPI:WriteToMem(obby,"Orbiter",part.Id,{
+    local packagedData = ObbyAPI:WriteToMem(obby,
+"Orbiter",
+part.Id,
+{
             Origin = origin,
             Angle = 0,
             Roll = 0,
@@ -75,7 +78,9 @@ function module:Execute(obby, part, data)
     
     @native local function process(dt)
         local angle = packagedData.Angle + packagedData.AngularSpeed * dt
-        local position = origin.Position+ orbitX * cos(angle)+ orbitZ * sin(angle)
+        local position = origin.Position
++ orbitX * cos(angle)
++ orbitZ * sin(angle)
         local x, y = 0, 0
             
         if shouldRunChecks then

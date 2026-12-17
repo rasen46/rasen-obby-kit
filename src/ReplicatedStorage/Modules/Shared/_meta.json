@@ -1,7 +1,11 @@
 {
   "class": "Folder",
   "properties": {
+<<<<<<< HEAD
     "Name": "Shared",
     "EditorCollapsed": true
+=======
+    "Name": "Shared"
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
   }
 }

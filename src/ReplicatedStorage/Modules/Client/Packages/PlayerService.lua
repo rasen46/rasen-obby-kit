@@ -28,7 +28,10 @@ local cx, cy, cz = 0, 0, 0
 
 const module = {
 	Targets = {},
+<<<<<<< HEAD
 	HumanoidDefaults = {},
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 	_refData = {},
 	
 	HeldKeys = {
@@ -77,9 +80,21 @@ function module.Init()
     local HRP = char:FindFirstChild("HumanoidRootPart")
     local cam = workspace.CurrentCamera
     
+<<<<<<< HEAD
     corners = table.create(#leg_Offsets)
     
     local hK = module.HeldKeys
+=======
+    player.CharacterAdded:Connect(function(character)
+        char = character
+        hum = character:FindFirstChildOfClass("Humanoid")
+        HRP = character:FindFirstChild("HumanoidRootPart")
+        
+        module.Character = char
+        module.Humanoid = hum
+        module.HRP = HRP
+    end)
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     
     local function keyheld(inp,pro,pressed)
         if pro and pressed then return end
@@ -94,6 +109,7 @@ function module.Init()
         end
     end
     
+<<<<<<< HEAD
     player.CharacterAdded:Connect(function(character)
         char = character
         hum = character:FindFirstChildOfClass("Humanoid")
@@ -104,6 +120,8 @@ function module.Init()
         module.HRP = HRP
     end)
     
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     UserInputService.InputBegan:Connect(function(input, gameProcessed)
         keyheld(input, gameProcessed, true)
     end)
@@ -112,6 +130,13 @@ function module.Init()
         keyheld(input, gameProcessed, false)
     end)
     
+<<<<<<< HEAD
+=======
+    corners = table.create(#leg_Offsets)
+    
+    local hK = module.HeldKeys
+    
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     UpdateService.Register(function()
         local hrpCFrame = HRP.CFrame
         
@@ -164,6 +189,7 @@ function module.Init()
         module.Targets.TargetVelocity = Vector3_zero
         module.Targets.TargetRotVelocity = Vector3_zero
         module.Targets.TargetForce = Vector3_zero
+<<<<<<< HEAD
         
         for prop, value in pairs(module.Targets.HumanoidTargets) do
             local d = module.HumanoidDefaults[prop]
@@ -172,6 +198,8 @@ function module.Init()
                 module.Humanoid[prop] = d + value
             end
         end
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     end, -10)
 end
 
@@ -195,6 +223,7 @@ function module.execute(refData)
         TargetVelocity = Vector3_zero,
         TargetRotVelocity = Vector3_zero,
         TargetForce = Vector3_zero,
+<<<<<<< HEAD
         
         HumanoidTargets = {}
     }
@@ -202,6 +231,9 @@ function module.execute(refData)
     module:SetHumanoidDefault("WalkSpeed", 16)
     module:SetHumanoidDefault("JumpPower", 50)
     module:SetHumanoidDefault("MaxHealth", 100)
+=======
+    }
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 
     module._refData = refData
 end
@@ -288,6 +320,7 @@ function module.GetStrictStandingOn(filterList)
     end
 end
 
+<<<<<<< HEAD
 function module:SetHumanoidDefault(property, value)
     self.HumanoidDefaults[property] = value
 end
@@ -297,4 +330,6 @@ function module:AddToHumanoid(property, value)
     hTargets[property] = (hTargets[property] or 0) + value
 end
 
+=======
+>>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 return module

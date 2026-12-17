@@ -1,7 +1,6 @@
 {
   "class": "Folder",
   "properties": {
-    "Name": "Templates",
-    "EditorCollapsed": true
+    "Name": "Templates"
   }
 }
