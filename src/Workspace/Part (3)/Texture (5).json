@@ -1,0 +1,10 @@
+{
+  "class": "Texture",
+  "properties": {
+    "Name": "Texture",
+    "Face": {
+      "Enum": "NormalId.Left"
+    },
+    "Texture": "/texture/6944"
+  }
+}

@@ -76,9 +76,30 @@ local obbyData = {
 			Spawner = {
 			    [workspace.spawner] = {
 			        TargetPosition = workspace.spawnerTarget
+			    },
+			    [workspace.spawner1] = {
+			        TargetPosition = workspace.spawnerTarget1,
+			        TargetProperties = {
+			            Shape = Enum.PartType.Ball,
+			            Color = Color3.new(0,1,0),
+			        }
+			    },
+			    [workspace.spawner2] = {
+			        TargetPosition = workspace.spawnerTarget2,
+			        TargetProperties = {
+			            Shape = Enum.PartType.Wedge,
+			            Color = Color3.new(0,0,1),
+			        },
+			        ShowOnionskin = false
 			    }
 			},
 			Morpher = {},
+			Oneway= {
+			    [workspace.oneway] = {
+			        InactiveProperties = {Transparency = 0.5},
+			        ActiveProperties = {Transparency = 0},
+			    },
+			},
 			Button = {
 				[workspace.button] = {
 					Duration = 4,
@@ -163,7 +184,20 @@ local obbyData = {
 				},
 			},
 			ButtonDeactivate = {},
-			PlayerProperty = {},
+			Booster = {
+			    [workspace.speed] = {
+			        Duration = 4,
+			        TargetModifiers = {
+			            ["WalkSpeed"] = 12,
+			        }
+			    },
+                [workspace.jump] = {
+			        Duration = 4,
+			        TargetModifiers = {
+			            ["JumpPower"] = 100,
+			        }
+			    }
+			},
 		},
 		Group = {
 			BeatBlock = {
@@ -282,7 +316,7 @@ local obbyData = {
 		Author = "ThatHaloDeveloper",
 
 		-- dont touch anything past this unless you know what ur doing
-		BuildVersion = "1.0.67 indev (private)",
+		BuildVersion = "1.0.1 alpha (private)",
 		WarnIncompatitbility = true,
 
 		FFlags = {},
@@ -290,11 +324,12 @@ local obbyData = {
 }
 
 function obbyData.bro()
-	-- for i = 1, 2500 do
+    -- -- stress testing
+	-- for i = 1, 25000 do
 	-- local newPart = Instance.new("Part")
-	-- repeat
-	-- task.wait()
-	-- until newPart
+	-- -- repeat
+	-- -- task.wait()
+	-- -- until newPart
 	-- newPart.Parent = workspace
 	-- newPart.Position = workspace.as.Position
 	-- obbyData.src.Class.Button[newPart] = {

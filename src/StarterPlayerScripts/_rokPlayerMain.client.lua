@@ -1,21 +1,31 @@
 -- this is the main script, if you want to edit your client objects, they should be located in ReplicatedStorage -> Obbies
+-- you could also use the object parser if editing a table isnt your preference, though it may cause some additional loading times (which is why when ur finished with ur obby, converting it into a table format is recommended)
 
-local StarterPlayerScripts = script.Parent
-local Kit = StarterPlayerScripts.Kit
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Players = game:GetService("Players")
 
-local Loader = require(Kit.Loader)
+local LocalPlayer = Players.LocalPlayer
+local PlayerGui = LocalPlayer.PlayerGui
 
-Loader.requireDescendants(StarterPlayerScripts.Packages)
+local Modules = ReplicatedStorage:WaitForChild("Modules")
+local Client = Modules:WaitForChild("Client")
+local Shared = Modules:WaitForChild("Shared")
 
-Loader.requireDescendants(Kit.Class)
-Loader.requireDescendants(Kit.Group)
-Loader.requireDescendants(Kit.Type)
+local Loader = require(Modules:WaitForChild("_Loader"))
+Loader.requireDescendants(Client)
+Loader.requireDescendants(Shared)
 
-local Main = Loader.requireModule(Kit.Main)
+local Main = Loader.Get("Main")
+local obey = require(ReplicatedStorage.Obbies.obby1).bro()
 
 Loader.Init()
 Loader.Start()
 
 Main.Boot(Loader)
 
-Main:InitNew(require(game:GetService("ReplicatedStorage").Obbies.obby1).bro())
+PlayerGui:WaitForChild("_rokGuiMain").Enabled = true
+
+Main:InitNew(obey)
+
+-- task.wait(50)
+-- Main:Deinit("obby1")

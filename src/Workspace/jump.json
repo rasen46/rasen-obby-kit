@@ -1,0 +1,20 @@
+{
+  "class": "Part",
+  "properties": {
+    "Name": "jump",
+    "CFrame": {
+      "CFrame": {
+        "position": [-6.75, 1.5000076, -22.0]
+      }
+    },
+    "Material": {
+      "Enum": "Material.Plastic"
+    },
+    "Size": {
+      "Vector3": [4.0, 1.0, 4.0]
+    },
+    "Color": {
+      "Color3": [0.2, 1.0, 0.0]
+    }
+  }
+}

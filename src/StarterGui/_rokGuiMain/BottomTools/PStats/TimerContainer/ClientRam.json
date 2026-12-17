@@ -6,6 +6,10 @@
       "UDim2": [1.0, 0, 0.0, 30]
     },
     "LayoutOrder": 2,
-    "Text": "Memory: 67 mb"
+    "BackgroundColor3": {
+      "Color3": [0.4117647, 0.6745098, 0.3254902]
+    },
+    "BackgroundTransparency": 0.5,
+    "Text": "Luau Heap: 12 MB"
   }
 }

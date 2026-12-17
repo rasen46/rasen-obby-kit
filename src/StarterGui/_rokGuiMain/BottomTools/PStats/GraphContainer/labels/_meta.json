@@ -11,6 +11,7 @@
     "AnchorPoint": {
       "Vector2": [1.0, 0.0]
     },
+    "ZIndex": 2,
     "BackgroundColor3": {
       "Color3": [0.5686275, 0.5686275, 0.5686275]
     },
