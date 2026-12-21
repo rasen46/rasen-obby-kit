@@ -1,4 +1,3 @@
-
 local ObbyAPI
 local UpdateService
 
@@ -30,8 +29,7 @@ function module:Execute(obby, part, data)
 
     local axisX, axisY, axisZ = axis.X, axis.Y, axis.Z
     local offsetX, offsetY, offsetZ = offset.X, offset.Y, offset.Z
-
-
+
     local packagedData = ObbyAPI:WriteToMem(obby, "Spinner", part.Id, {
         Axis = axis,
         AxisOffset = offset,
@@ -39,7 +37,7 @@ function module:Execute(obby, part, data)
         Angle = angle,
     })
     
-    @native local function process(dt)
+    @native local function process(dt, t)
         angle += angularSpeed * dt
         packagedData.Angle = angle
             
@@ -50,8 +48,8 @@ function module:Execute(obby, part, data)
         )
     end
 
-    return UpdateService.Register(function(dt)
-        part.Rotation = process(dt)
+    return UpdateService.Register(function(dt, t)
+        part.Rotation = process(dt, t)
     end), part.Id
 end
 

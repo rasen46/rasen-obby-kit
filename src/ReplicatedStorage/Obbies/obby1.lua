@@ -62,7 +62,14 @@ local obbyData = {
 					TweenOut = { Duration = 0.5 },
 				},
 			},
-			Damager = {},
+			Damager = {
+			    [workspace.Killbrick] = {
+			        Damage = 100
+			    },
+                [workspace.Killbrick1] = {
+			        Damage = 5
+			    },
+			},
 			Mover = {
 				[workspace.move] = {
 					TargetPositions = { workspace.move1.Position, workspace.move2.Position },
@@ -324,27 +331,28 @@ local obbyData = {
 }
 
 function obbyData.bro()
-    -- -- stress testing
-	-- for i = 1, 25000 do
+    -- stress testing
+	-- for i = 1, 1000 do
 	-- local newPart = Instance.new("Part")
 	-- -- repeat
 	-- -- task.wait()
 	-- -- until newPart
 	-- newPart.Parent = workspace
 	-- newPart.Position = workspace.as.Position
-	-- obbyData.src.Class.Button[newPart] = {
-	-- Duration = math.random(0,10),
-	-- TargetParts = {
-	-- [newPart] = {
-	-- Transparency = 1,
-	-- CanCollide = false
-	-- },
-	-- },
-	-- ScreenGui = {
-	-- Rounding = math.random(0,10)
-	-- },
-	-- Tween = {Duration = 0.5, EasingDirection = "inout", EasingExponent = 2}
-	-- }
+	-- obbyData.src.Class.Spinner[newPart] = { Axis = Vector3.new(0, 180, 0) }
+	-- -- obbyData.src.Class.Button[newPart] = {
+	-- -- Duration = 10,
+	-- -- TargetParts = {
+	-- -- [newPart] = {
+	-- -- Transparency = 1,
+	-- -- CanCollide = false
+	-- -- },
+	-- -- },
+	-- -- ScreenGui = {
+	-- -- Rounding = math.random(0,10)
+	-- -- },
+	-- -- Tween = {Duration = 0.5, EasingDirection = "inout", EasingExponent = 2}
+	-- -- }
 	-- end
 
 	return obbyData

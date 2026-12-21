@@ -1,7 +1,6 @@
 {
-  "class": "Folder",
-  "properties": {
-    "Name": "Group",
-    "EditorCollapsed": true
-  }
+	"class": "Folder",
+	"properties": {
+		"Name": "Group"
+	}
 }

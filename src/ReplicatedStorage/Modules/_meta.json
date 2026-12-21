@@ -1,6 +1,6 @@
 {
-  "class": "Folder",
-  "properties": {
-    "Name": "Modules"
-  }
+	"class": "Folder",
+	"properties": {
+		"Name": "Modules"
+	}
 }

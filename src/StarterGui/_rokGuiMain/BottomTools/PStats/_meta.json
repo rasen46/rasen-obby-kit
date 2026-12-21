@@ -5,10 +5,12 @@
     "Size": {
       "UDim2": [0.0, 300, 0.0, 200]
     },
+    "Visible": false,
     "LayoutOrder": 1,
     "BackgroundColor3": {
       "Color3": [0.68235296, 0.68235296, 0.68235296]
     },
-    "BackgroundTransparency": 0.5
+    "BackgroundTransparency": 0.5,
+    "EditorCollapsed": true
   }
 }

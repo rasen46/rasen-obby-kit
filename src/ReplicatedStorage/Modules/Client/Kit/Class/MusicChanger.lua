@@ -17,8 +17,8 @@ function module:Execute(obby, part, data)
 		error("Got 'nil' for data for " .. part.Name)
 	end
 
-	local packagedData = ObbyAPI:WriteToMem(obby, "Damagers", part.Id, {})
-	
+	local packagedData = ObbyAPI:WriteToMem(obby, "MusicChanger", part.Id, {})
+
 	return UpdateService.Register(function(dt)
 		if not part then
 			return

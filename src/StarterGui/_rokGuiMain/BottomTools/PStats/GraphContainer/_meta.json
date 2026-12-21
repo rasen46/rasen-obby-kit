@@ -11,6 +11,7 @@
     "BackgroundColor3": {
       "Color3": [0.7254902, 0.7254902, 0.7254902]
     },
-    "BackgroundTransparency": 0.5
+    "BackgroundTransparency": 0.5,
+    "EditorCollapsed": true
   }
 }

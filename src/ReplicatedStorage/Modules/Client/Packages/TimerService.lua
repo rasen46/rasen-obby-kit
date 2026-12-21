@@ -1,5 +1,8 @@
 local TweenService = game:GetService("TweenService")
 local UIService
+local Constructors
+local def
+local merge
 
 local dictionary = {
 	EasingStyle = {
@@ -51,6 +54,247 @@ local tweenableContainerProperties = {
 	CanvasSize = true,
 }
 
+local defaults = {
+	Timers = {
+		Containers = {
+			Frame = {
+				Size = UDim2.fromScale(0.1, 1),
+				Position = UDim2.new(0, 0, 0, 0),
+				AnchorPoint = Vector2.zero,
+
+				BackgroundColor3 = Color3.new(1, 1, 1),
+				BackgroundTransparency = 1,
+			},
+			SurfaceGui = {
+				MaxDistance = 0,
+				AlwaysOnTop = false,
+				Face = Enum.NormalId.Top,
+				SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud,
+				PixelsPerStud = 50,
+			},
+			BillboardGui = {
+				Size = UDim2.new(0, 100, 0, 100),
+				StudsOffset = Vector3.zero,
+				AlwaysOnTop = false,
+				MaxDistance = 0,
+			},
+		},
+		ContainerTweens = {
+			Frame = {
+				TweenIn = {
+					Duration = 0.2,
+					EasingStyle = 2,
+					EasingDirection = "out",
+					Properties = { Size = UDim2.fromScale(0, 0) },
+				},
+				TweenOut = {
+					Duration = 0.2,
+					EasingStyle = 2,
+					EasingDirection = "in",
+					Properties = { Size = UDim2.fromScale(0, 0) },
+				},
+			},
+			SurfaceGui = {
+				TweenIn = { Duration = 0.2, Properties = {} },
+				TweenOut = { Duration = 0.2, Properties = {} },
+			},
+			BillboardGui = {
+				TweenIn = {
+					Duration = 0.2,
+					EasingStyle = 2,
+					EasingDirection = "out",
+					Properties = { Size = UDim2.fromScale(0, 0) },
+				},
+				TweenOut = {
+					Duration = 0.2,
+					EasingStyle = 2,
+					EasingDirection = "in",
+					Properties = { Size = UDim2.fromScale(0, 0) },
+				},
+			},
+		},
+		Text = {
+			Text = {
+				Position = UDim2.fromScale(0.5, 0.5),
+				Size = UDim2.fromScale(1, 1),
+				AnchorPoint = Vector2.new(0.5, 0.5),
+
+				BackgroundTransparency = 1,
+				BackgroundColor3 = Color3.new(1, 1, 1),
+
+				TextColor3 = Color3.new(1, 1, 1),
+				TextSize = 14,
+				TextTransparency = 0,
+				TextScaled = true,
+				TextWrapped = false,
+
+				TextXAlignment = Enum.TextXAlignment.Center,
+				TextYAlignment = Enum.TextYAlignment.Center,
+				Font = Enum.Font.Roboto,
+			},
+
+			Stroke = {
+				Color = Color3.new(0, 0, 0),
+				Thickness = 2.5,
+				Transparency = 0,
+			},
+
+			TweenIn = {
+				Duration = 0.2,
+				EasingStyle = 2,
+				EasingDirection = "out",
+
+				Properties = {
+					Position = UDim2.fromScale(0.5, 0.5),
+					Size = UDim2.fromScale(0, 0),
+					TextTransparency = 1,
+					AnchorPoint = Vector2.new(0.5, 0.5),
+
+					Stroke = {
+						Transparency = 1,
+						Thickness = 2.5,
+					},
+				},
+			},
+
+			TweenOut = {
+				Duration = 0.2,
+				EasingStyle = 2,
+				EasingDirection = "in",
+
+				Properties = {
+					Position = UDim2.fromScale(0.5, 0.5),
+					Size = UDim2.fromScale(0, 0),
+					TextTransparency = 1,
+					AnchorPoint = Vector2.new(0.5, 0.5),
+
+					Stroke = {
+						Transparency = 1,
+						Thickness = 2.5,
+					},
+				},
+			},
+		},
+	},
+}
+
+local module = {
+	Packages = {
+		UIService = false,
+		Constructors = false,
+	},
+}
+
+function module.Init()
+	UIService = module.Packages.UIService
+	Constructors = module.Packages.Constructors
+
+	def = Constructors.def
+	merge = Constructors.merge
+end
+
+function module.setupGui(cfg, EType, part, containerOverrides)
+	if not cfg then
+		return nil
+	end
+
+	local containerClass = ({
+		[1] = "Frame",
+		[2] = "SurfaceGui",
+		[3] = "BillboardGui",
+	})[EType]
+
+	if not containerClass then
+		error(`Invalid EType in setupGui: {EType}`)
+	end
+
+	if EType ~= 1 and not part then
+		error(`setupGui requires a part for EType {EType}`)
+	end
+
+	local textDefaults = defaults.Timers.Text
+	local containerDefaults = defaults.Timers.Containers[containerClass]
+	local overrides = containerOverrides and containerOverrides[containerClass]
+
+	local containerTweens = defaults.Timers.ContainerTweens[containerClass] or {}
+    local userContainer = cfg.Container or {}
+
+    local container = Instance.new(containerClass)
+
+    for prop, value in pairs(containerDefaults) do
+	   container[prop] = def(cfg[prop], def(overrides and overrides[prop], value))
+    end
+
+    local timerConfig = {
+	   Rounding = def(cfg.Rounding, 2),
+	   Text = merge(textDefaults.Text, cfg.Text),
+	   Stroke = merge(textDefaults.Stroke, cfg.Stroke),
+	   TweenIn = merge(textDefaults.TweenIn, cfg.TweenIn),
+	   TweenOut = merge(textDefaults.TweenOut, cfg.TweenOut),
+
+	   Container = container,
+	   ContainerTweenIn = merge(containerTweens.TweenIn or {}, userContainer.TweenIn),
+	   ContainerTweenOut = merge(containerTweens.TweenOut or {}, userContainer.TweenOut),
+    }
+
+	local newTimer = module.newTimer(timerConfig)
+	local newTimerInst = newTimer.Instance
+
+	if EType == 1 then
+		container.Visible = false
+		container.Parent = UIService.KitUI.ReservedContainer.TopUIContainer
+	else
+		container.Parent = part
+	end
+
+	newTimerInst.Parent = container
+
+	return {
+		Timer = newTimer,
+		Container = container,
+	}
+end
+
+function module.executeGuis(data, now)
+	local timers = {}
+
+	for _, name in ipairs({
+		"ScreenGui",
+		"SurfaceGui",
+		"BillboardGui",
+	}) do
+		local gui = data[name]
+
+		if gui and gui.Timer then
+			local timer = gui.Timer
+
+			timer:Activate(now, data.Duration)
+			timers[#timers + 1] = timer
+
+			if gui.Container and gui.Container:IsA("Frame") then
+				gui.Container.Visible = true
+			end
+		end
+	end
+
+	return function(updateNow)
+		for i = #timers, 1, -1 do
+			local timer = timers[i]
+
+			if not timer or type(timer.Thread) ~= "function" then
+				table.remove(timers, i)
+				continue
+			end
+
+			if not timer:Thread(updateNow) then
+				table.remove(timers, i)
+			end
+		end
+
+		return #timers > 0
+	end
+end
+
 local function getTweenInfo(settings)
 	settings = settings or {}
 
@@ -101,16 +345,6 @@ local function splitProperties(properties)
 	end
 
 	return labelProperties, strokeProperties
-end
-
-local module = {
-	Packages = {
-		UIService = false,
-	},
-}
-
-function module.Init()
-	UIService = module.Packages.UIService
 end
 
 function module.newTimer(cfg)
@@ -170,11 +404,9 @@ function module.newTimer(cfg)
 	local strokeTweenOut
 
 	local onActivateTween = createTween(timer, tweenIn, textGoals)
-
 	local onDeactivateTween = createTween(timer, tweenOut, outLabelProperties)
-
+	
 	local strokeTweenIn = createTween(stroke, tweenIn, strokeGoals)
-
 	local strokeTweenOut = createTween(stroke, tweenOut, outStrokeProperties)
 
 	local container = cfg.Container

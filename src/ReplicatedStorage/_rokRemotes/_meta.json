@@ -1,7 +1,7 @@
 {
-  "class": "Folder",
-  "properties": {
-    "Name": "_rokRemotes",
-    "EditorCollapsed": true
-  }
+	"class": "Folder",
+	"properties": {
+		"Name": "_rokRemotes",
+		"EditorCollapsed": true
+	}
 }

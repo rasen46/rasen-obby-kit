@@ -259,11 +259,7 @@ function module:Execute(obby, groupName, groupData)
 		end
 	end)
 
-<<<<<<< HEAD
 	return UpdateService.Register(function(dt)
-=======
-	local connection = UpdateService.Register(function(dt)
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 		if not data._running then
 			return
 		end
@@ -298,13 +294,6 @@ function module:Execute(obby, groupName, groupData)
 			end
 		end
 	end)
-<<<<<<< HEAD
-=======
-
-	data._connection = connection
-
-	return connection
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 end
 
 return module

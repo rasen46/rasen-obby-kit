@@ -1,6 +1,6 @@
 {
-  "class": "Folder",
-  "properties": {
-    "Name": "Server"
-  }
+	"class": "Folder",
+	"properties": {
+		"Name": "Server"
+	}
 }

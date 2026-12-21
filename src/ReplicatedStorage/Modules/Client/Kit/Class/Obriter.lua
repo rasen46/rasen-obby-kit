@@ -6,6 +6,7 @@ local sin = math.sin
 local rad = math.rad
 local deg = math.deg
 local asin = math.asin
+local sqrt = math.sqrt
 local atan2 = math.atan2
 local clamp = math.clamp
 local Vector3_new = Vector3.new
@@ -62,35 +63,26 @@ function module:Execute(obby, part, data)
     
     local angularSpeed = rad(data.AngularSpeed or defaults.AngularSpeed)
 
-    local packagedData = ObbyAPI:WriteToMem(obby,
-"Orbiter",
-part.Id,
-{
-            Origin = origin,
-            Angle = 0,
-            Roll = 0,
-            OrbitX = orbitX,
-            OrbitZ = orbitZ,
-            AngularSpeed = angularSpeed,
-            FaceOrigin = faceOrigin,
-        }
-    )
+    local packagedData = ObbyAPI:WriteToMem(obby, "Orbiter", part.Id, {
+        Origin = origin,
+        Angle = 0,
+        Roll = 0,
+        OrbitX = orbitX,
+        OrbitZ = orbitZ,
+        AngularSpeed = angularSpeed,
+        FaceOrigin = faceOrigin,
+    } 
     
     @native local function process(dt)
         local angle = packagedData.Angle + packagedData.AngularSpeed * dt
-        local position = origin.Position
-+ orbitX * cos(angle)
-+ orbitZ * sin(angle)
+        local position = origin.Position + orbitX * cos(angle) + orbitZ * sin(angle)
         local x, y = 0, 0
             
         if shouldRunChecks then
             local direction = origin.Position - position
 
             if shouldX then
-                x = deg(atan2(
-                    direction.Y,
-                    math.sqrt(direction.X * direction.X + direction.Z * direction.Z)
-                ))
+                x = deg(atan2(direction.Y, sqrt(direction.X * direction.X + direction.Z * direction.Z)))
             end
 
             if shouldY then

@@ -1,6 +1,6 @@
 {
-  "class": "UICorner",
-  "properties": {
-    "Name": "UICorner"
-  }
+	"class": "UICorner",
+	"properties": {
+		"Name": "UICorner"
+	}
 }

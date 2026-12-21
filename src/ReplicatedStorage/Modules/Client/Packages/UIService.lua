@@ -2,18 +2,14 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local PlayerService
-<<<<<<< HEAD
 local UpdateService
 local SettingsAPI
 local kitUI
 
 local currentThread
 
-=======
-local SettingsAPI
-local kitUI
+local clamp = math.clamp
 
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 local guiProperties = {
     TextColor3 = true,
     TextTransparency = true,
@@ -31,14 +27,6 @@ local objectProperties = {
     MaxDistance = true,
     PixelsPerStud = true,
 }
-
-local function format(t)
-    local minutes = math.floor(t / 60)
-    local seconds = math.floor(t % 60)
-    local milliseconds = math.floor((t % 1) * 1000)
-    
-    return string.format("%d:%02d:%03d", minutes, seconds, milliseconds)
-end
 
 local function isProperty(prop, target, breakScript)
     local ok, err = xpcall(function()
@@ -58,10 +46,7 @@ local module = {
     Packages = {
         PlayerService = false,
         SettingsAPI = false,
-<<<<<<< HEAD
         UpdateService = false,
-=======
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     },
     KitUI = false
 }
@@ -71,7 +56,6 @@ local templates = {}
 function module.Init()
     PlayerService = module.Packages.PlayerService
     SettingsAPI = module.Packages.SettingsAPI
-<<<<<<< HEAD
     UpdateService = module.Packages.UpdateService
 end
 
@@ -80,11 +64,6 @@ function module.execute()
         currentThread:Disconnect()
     end
     
-=======
-end
-
-function module.execute()
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
     module.KitUI = PlayerService.PlayerGui:WaitForChild("_rokGuiMain")
     kitUI = module.KitUI
     
@@ -104,31 +83,23 @@ function module.execute()
     local PStats = kitUI.BottomTools.PStats
     local timer = kitUI.ReservedContainer.Timer
     
+    local timerLabel = timer.TextLabel
+    
     local toListen = {}
     local previousStates = {}
     local original = {}
     local keyChildren = keyOverlay:GetDescendants()
     local uiScales = {}
-
-    for _, gotChild in ipairs(keyChildren) do
-        if gotChild:IsA("TextLabel") then
-            if PlayerService.HeldKeys[gotChild.Name] ~= nil
-            or PlayerService.Mouse[gotChild.Name] ~= nil
-            or gotChild.Name == "Shift" then
-                table.insert(toListen, gotChild)
-                original[gotChild.Id] = {
-                    BackgroundColor3 = gotChild.BackgroundColor3,
-                    Size = gotChild.Size
-                }
-            end
-        end
-    end
     
-    for _, uiScale in ipairs(kitUI:GetDescendants()) do
-        if uiScale:IsA("UIScale") then
-            uiScales[#uiScales + 1] = uiScale
-        end
-    end
+    local timerFormat = "%d:%02d:%03d"
+    
+    local shouldUpdateTimer = SettingsAPI.get("Visual", 1, 4)
+    local shouldUpdateKeyOverlay = SettingsAPI.get("Visual", 1, 3)
+    
+    local mouseDisplay = keyOverlay.Mouse.Display
+    local dot = mouseDisplay.Dot
+    local hX, hY = mouseDisplay.AbsoluteSize.X / 2, mouseDisplay.AbsoluteSize.Y / 2
+    local lDX, lDY = 0, 0
     
     local function darken(c, f)
     	local s = math.clamp(1 - f, 0, 1)
@@ -143,66 +114,91 @@ function module.execute()
         
         if SettingsAPI.get("Visual", 2, 1) then
             for prop, val in pairs(Targets) do
-                TextL.BackgroundColor3 = active and darken(original[TextL.Id].BackgroundColor3, 0.5) or original[TextL.Id].BackgroundColor3
-                TextL.Size = original[TextL.Id].Size
+                TextL.BackgroundColor3 = Targets.BackgroundColor3
+                TextL.Size = Targets.Size
             end
         else
             local tweenInfo = TweenInfo.new(0.1, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
             TweenService:Create(TextL, tweenInfo, Targets):Play()
         end
     end
+
+    for _, gotChild in ipairs(keyChildren) do
+        if gotChild:IsA("TextLabel") then
+            if PlayerService.HeldKeys[gotChild.Name] ~= nil
+            or PlayerService.Mouse[gotChild.Name] ~= nil
+            or gotChild.Name == "Shift" then
+                table.insert(toListen, {Label = gotChild, Name = gotChild.Name})
+                
+                original[gotChild.Id] = {
+                    BackgroundColor3 = gotChild.BackgroundColor3,
+                    Size = gotChild.Size
+                }
+            end
+        end
+    end
     
-<<<<<<< HEAD
-    currentThread = UpdateService.Register(function()
-=======
-    RunService.RenderStepped:Connect(function()
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
-        if timer.Visible then
-            timer.TextLabel.Text = format(os.clock() - startTime)
+    for _, uiScale in ipairs(kitUI:GetDescendants()) do
+        if uiScale:IsA("UIScale") then
+            uiScales[#uiScales + 1] = uiScale
+        end
+    end
+    
+    SettingsAPI.Changed.Event:Connect(function(category, gi, oi, value)
+        if category == "Visual" and gi == 1 then
+            if oi == 1 then
+                for i=1, #uiScales do
+                    uiScales[i].Scale = value/100
+                end
+            elseif oi == 2 then
+                PStats.Visible = value
+            elseif oi == 3 then
+                keyOverlay.Visible = value
+                shouldUpdateKeyOverlay = value
+            elseif oi == 4 then
+                timer.Visible = value
+                shouldUpdateTimer = value
+            end
+        end
+    end)
+
+    mouseDisplay:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
+        local s = mouseDisplay.AbsoluteSize
+        hX, hY = s.X / 2, s.Y / 2
+    end)
+    
+    currentThread = UpdateService.Register(function(dt, t)
+        if shouldUpdateTimer then
+            local ms = ((t - startTime) * 1000) // 1
+            timerLabel.Text = timerFormat:format(ms // 60000, ms // 1000 % 60, ms % 1000)
         end
 
-        if keyOverlay.Visible then
-            for _, TextL in ipairs(toListen) do
-                local name = TextL.Name
+        if shouldUpdateKeyOverlay then
+            for i=1, #toListen do
+                local entry = toListen[i]
+                local name = entry.Name
+                local label = entry.Label
 
                 local active = PlayerService.HeldKeys[name] == true or PlayerService.Mouse[name] == true 
                     or if name == "Shift" then PlayerService.HeldKeys.LeftShift or PlayerService.HeldKeys.RightShift else false
 
-                if previousStates[TextL] ~= active then
-                    previousStates[TextL] = active
-                    tweenTL(TextL, active)
+                if previousStates[label] ~= active then
+                    previousStates[label] = active
+                    tweenTL(label, active)
                 end
             end
-            local mDelta = PlayerService.Mouse.MouseDelta
-            keyOverlay.Mouse.Display.Dot.Position = UDim2.new(
-                0.5,
-                math.clamp(mDelta.X, -keyOverlay.Mouse.Display.AbsoluteSize.X/2, keyOverlay.Mouse.Display.AbsoluteSize.X/2), 
-                0.5, 
-                math.clamp(mDelta.Y,-keyOverlay.Mouse.Display.AbsoluteSize.Y/2, keyOverlay.Mouse.Display.AbsoluteSize.Y/2)
-            )
-        end
-        
-        local v1, v2, v3, v4 = SettingsAPI.get("Visual", 1, 1)/100, SettingsAPI.get("Visual", 1, 2), SettingsAPI.get("Visual", 1, 3), SettingsAPI.get("Visual", 1, 4)
-        if v1 ~= uiScales[1].Scale then
-            for i=1, #uiScales do
-                uiScales[i].Scale = v1
+            
+            local md = PlayerService.Mouse.MouseDelta
+            local dx = clamp(md.X, -hX, hX)
+            local dy = clamp(md.Y, -hY, hY)
+            
+            if dx ~= lDX or dy ~= lDY then
+                lDX, lDY = dx, dy
+                dot.Position = UDim2.new(0.5, dx, 0.5, dy)
             end
         end
-        
-        if v2 ~= PStats.Visible then
-            PStats.Visible = v2
-        end
-        
-        if v3 ~= keyOverlay.Visible then
-            keyOverlay.Visible = v3
-        end
-        
-        if v4 ~= timer.Visible then
-            timer.Visible = v4
-        end
-    end)
+    end, -9)
 end
-
 
 function module.GetTemplate(EType, cfg)
     local template = templates[EType]

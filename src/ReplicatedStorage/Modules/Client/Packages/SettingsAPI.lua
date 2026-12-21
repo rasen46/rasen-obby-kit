@@ -75,65 +75,6 @@ local module = {
 					{ Name = "Increase noclip speed", Type = "Input" },
 					{ Name = "Increase noclip speed", Type = "Input" },
 					{ Name = "Reset noclip speed", Type = "Input" },
-<<<<<<< HEAD
-=======
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
-									    { Name = "Toggle Noclip", Type = "Input" },
-				    { Name = "Toggle/Activate Heal", Type = "Input" },
-					{ Name = "Set Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Return to last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Delete last Checkpoint (Alljumper)", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Increase noclip speed", Type = "Input" },
-					{ Name = "Reset noclip speed", Type = "Input" },
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 				},
 			},
 		},
@@ -181,6 +122,7 @@ local module = {
 	Packages = {
 		UIService = false,
 		PlayerService = false,
+		RemoteHandler = false,
 	},
 }
 
@@ -213,7 +155,7 @@ local function writeValue(dat, category, tablei, i)
 	local groupData = categoryData and categoryData[tablei]
 
 	if not groupData then
-		error(("Invalid settings path: %s[%s]"):format(tostring(category), tostring(tablei)))
+		error(`Invalid settings path: {tostring(category)} [{tostring(tablei)}]`)
 	end
 
 	groupData[i] = formatted
@@ -270,10 +212,6 @@ local function playInteractSound(cfg)
     end
     
     newInteractSound:Play()
-<<<<<<< HEAD
-=======
-    print("i am sounding")
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 end
 
 local function selectGroup(category, groupIndex, overrideChecks)
@@ -408,9 +346,9 @@ function constructors.Value(row, opt, path)
 				render(v)
 				module.set(path[1], path[2], path[3], v)
 				
-				if math.abs(a - lastp) > 0.05 then
+				if math.abs(a - lastp) ~= 0 then
 				    lastp = a
-				    playInteractSound({PlaybackSpeed = math.clamp(a + 0.5, 0.5, 2)})
+				    playInteractSound({PlaybackSpeed = math.clamp(math.sqrt(a), 0.3, 2)})
 				end
 			end
 		end)
@@ -461,16 +399,19 @@ function constructors.Input(row, opt, path)
 	render()
 end
 
-function module.execute()
-	UIService = module.Packages.UIService
+function module.Init()
+    UIService = module.Packages.UIService
 	PlayerService = module.Packages.PlayerService
+	RemoteHandler = module.Packages.RemoteHandler
+	
+	module.Changed = RemoteHandler.Instance.new("BindableEvent")
+end
 
+function module.execute()
 	local PlayerGui = PlayerService.PlayerGui
 	local SettingsFrame = PlayerGui._rokGuiMain.SettingsFrame
 
 	local Content = SettingsFrame.Content
-
-	module.Changed = Instance.new("BindableEvent")
 
 	categoryButtons = SettingsFrame.Catagories.Buttons
 	subFrame = Content.Subcatagories

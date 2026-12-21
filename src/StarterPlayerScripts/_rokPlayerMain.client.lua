@@ -16,6 +16,7 @@ Loader.requireDescendants(Client)
 Loader.requireDescendants(Shared)
 
 local Main = Loader.Get("Main")
+-- local obey = require(ReplicatedStorage.Obbies.boilerplate)
 local obey = require(ReplicatedStorage.Obbies.obby1).bro()
 
 Loader.Init()
@@ -27,9 +28,5 @@ PlayerGui:WaitForChild("_rokGuiMain").Enabled = true
 
 Main:InitNew(obey)
 
-<<<<<<< HEAD
 -- task.wait(50)
-=======
--- task.wait(10)
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 -- Main:Deinit("obby1")

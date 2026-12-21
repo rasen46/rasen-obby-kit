@@ -19,11 +19,7 @@ function module:Execute(obby, part, data)
 
 	local packagedData = ObbyAPI:WriteToMem(obby, "Teleporters", part.Id, {})
 	
-	return UpdateService.Register(function(dt)
-		if not part then
-			return
-		end
-	end), part.Id
+	return nil, part.Id
 end
 
 return module

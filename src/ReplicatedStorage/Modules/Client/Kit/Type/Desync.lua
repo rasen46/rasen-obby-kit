@@ -19,7 +19,6 @@ function module:Execute(obby, index, part)
 
 	part.Parent = nil
 
-<<<<<<< HEAD
 	local packagedData = ObbyAPI:WriteToMem(obby, "Desync", part.Id, { 
 	    OriginalPart = part,
 	    ClientCopy = false
@@ -29,14 +28,6 @@ function module:Execute(obby, index, part)
 	newPart.Parent = workspace
 	
 	packagedData.ClientCopy = newPart
-=======
-	local packagedData = ObbyAPI:WriteToMem(obby, "Desync", part.Id, {
-		Original = part,
-	})
-
-	local newPart = part:Clone()
-	newPart.Parent = workspace
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 end
 
 return module

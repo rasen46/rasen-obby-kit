@@ -2,6 +2,8 @@ local ObbyAPI
 local UpdateService
 local PlayerService
 
+local def, merge
+
 local defaults = {
     InactiveProperties = {
         CanCollide = false,
@@ -11,28 +13,12 @@ local defaults = {
     },
 }
 
-local function def(value, fallback)
-	if value == nil then
-		return fallback
-	end
-
-	return value
-end
-
-local function merge(ref, override)
-	local result = table.clone(ref)
-	for i, v in pairs(override or {}) do
-		result[i] = v
-	end
-
-	return result
-end
-
 local module = {
 	Packages = {
 		ObbyAPI = false,
 		UpdateService = false,
-		PlayerService = false
+		PlayerService = false,
+		Constructors = false
 	},
 }
 
@@ -40,6 +26,10 @@ function module.Init()
 	ObbyAPI = module.Packages.ObbyAPI
 	UpdateService = module.Packages.UpdateService
 	PlayerService = module.Packages.PlayerService
+	Constructors = module.Packages.Constructors
+	
+	def = Constructors.def
+	merge = Constructors.merge
 end
 
 function module:Execute(obby, part, data)

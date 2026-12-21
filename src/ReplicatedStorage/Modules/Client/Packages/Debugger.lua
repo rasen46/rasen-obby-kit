@@ -126,10 +126,7 @@ function module.execute()
 
 	local ClientFPS = TimerContainer.ClientFPS
 	local KitTickTimes = TimerContainer.KitTickTimes
-<<<<<<< HEAD
 	local ClientRam = TimerContainer.ClientRam
-=======
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 
 	RunService.RenderStepped:Connect(function()
 		if #module.KitData > maxDataPoints then
@@ -171,11 +168,8 @@ function module.execute()
 				.. string.format(format, (module.KitData[#module.KitData - 1] or 0))
 			KitTickTimes.KitAVGTick.Text = "Avg: " .. string.format(format, math.round(avgTick * 10) / 10)
 			KitTickTimes.KitMAXTick.Text = "Max: " .. string.format(format, maxTick)
-<<<<<<< HEAD
 			
 			ClientRam.Text = string.format("Luau Heap: %.1f MB", gcinfo() / 1024)
-=======
->>>>>>> 5ab01a7168fe832a19181abf922d5405710b73cd
 
 			updateGraph(GraphContainer.Main)
 

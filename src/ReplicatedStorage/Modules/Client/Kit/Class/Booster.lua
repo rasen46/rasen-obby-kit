@@ -3,7 +3,12 @@ local UpdateService
 local TweeningService
 local TimerService
 local UIService
-local PlayerService 
+local PlayerService
+local Constructors
+
+local def, merge, setupTween
+local setupGui, executeGuis
+local initTargetTweens, updateTweens
 
 local defaults = {
     Duration = 1,
@@ -23,266 +28,7 @@ local defaults = {
 			ApplyNonFloatsNow = false,
 		}
 	},
-	Timers = {
-		Containers = {
-			Frame = {
-				Size = UDim2.fromScale(0.1, 1),
-				Position = UDim2.new(0, 0, 0, 0),
-				AnchorPoint = Vector2.zero,
-
-				BackgroundColor3 = Color3.new(1, 1, 1),
-				BackgroundTransparency = 1,
-			},
-			SurfaceGui = {
-				MaxDistance = 0,
-				AlwaysOnTop = false,
-				Face = Enum.NormalId.Top,
-				SizingMode = Enum.SurfaceGuiSizingMode.PixelsPerStud,
-				PixelsPerStud = 50,
-			},
-			BillboardGui = {
-				Size = UDim2.new(0, 100, 0, 100),
-				StudsOffset = Vector3.zero,
-				AlwaysOnTop = false,
-				MaxDistance = 0,
-			},
-		},
-		ContainerTweens = {
-			Frame = {
-				TweenIn = {
-					Duration = 0.2,
-					EasingStyle = 2,
-					EasingDirection = "out",
-					Properties = { Size = UDim2.fromScale(0, 0) },
-				},
-				TweenOut = {
-					Duration = 0.2,
-					EasingStyle = 2,
-					EasingDirection = "in",
-					Properties = { Size = UDim2.fromScale(0, 0) },
-				},
-			},
-			SurfaceGui = {
-				TweenIn = { Duration = 0.2, Properties = {} },
-				TweenOut = { Duration = 0.2, Properties = {} },
-			},
-			BillboardGui = {
-				TweenIn = {
-					Duration = 0.2,
-					EasingStyle = 2,
-					EasingDirection = "out",
-					Properties = { Size = UDim2.fromScale(0, 0) },
-				},
-				TweenOut = {
-					Duration = 0.2,
-					EasingStyle = 2,
-					EasingDirection = "in",
-					Properties = { Size = UDim2.fromScale(0, 0) },
-				},
-			},
-		},
-		Text = {
-			Text = {
-				Position = UDim2.fromScale(0.5, 0.5),
-				Size = UDim2.fromScale(1, 1),
-				AnchorPoint = Vector2.new(0.5, 0.5),
-
-				BackgroundTransparency = 1,
-				BackgroundColor3 = Color3.new(1, 1, 1),
-
-				TextColor3 = Color3.new(1, 1, 1),
-				TextSize = 14,
-				TextTransparency = 0,
-				TextScaled = true,
-				TextWrapped = false,
-
-				TextXAlignment = Enum.TextXAlignment.Center,
-				TextYAlignment = Enum.TextYAlignment.Center,
-				Font = Enum.Font.Roboto,
-			},
-
-			Stroke = {
-				Color = Color3.new(0, 0, 0),
-				Thickness = 2.5,
-				Transparency = 0,
-			},
-
-			TweenIn = {
-				Duration = 0.2,
-				EasingStyle = 2,
-				EasingDirection = "out",
-
-				Properties = {
-					Position = UDim2.fromScale(0.5, 0.5),
-					Size = UDim2.fromScale(0, 0),
-					TextTransparency = 1,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-
-					Stroke = {
-						Transparency = 1,
-						Thickness = 2.5,
-					},
-				},
-			},
-
-			TweenOut = {
-				Duration = 0.2,
-				EasingStyle = 2,
-				EasingDirection = "in",
-
-				Properties = {
-					Position = UDim2.fromScale(0.5, 0.5),
-					Size = UDim2.fromScale(0, 0),
-					TextTransparency = 1,
-					AnchorPoint = Vector2.new(0.5, 0.5),
-
-					Stroke = {
-						Transparency = 1,
-						Thickness = 2.5,
-					},
-				},
-			},
-		},
-	},
 }
-
-local function def(value, fallback)
-	if value == nil then
-		return fallback
-	end
-
-	return value
-end
-
-local function merge(t, override)
-	local r = table.clone(t)
-	if override then
-		for i, v in pairs(override) do
-			r[i] = v
-		end
-	end
-
-	return r
-end
-
-local function setupGui(cfg, EType, part)
-	if not cfg then
-		return nil
-	end
-
-	local containerClass = ({
-		[1] = "Frame",
-		[2] = "SurfaceGui",
-		[3] = "BillboardGui",
-	})[EType]
-
-	if not containerClass then
-		error(`Invalid EType in setupGui: {EType}`)
-	end
-
-	if EType ~= 1 and not part then
-		error(`setupGui requires a part for EType {EType}`)
-	end
-
-	local textDefaults = defaults.Timers.Text
-	local containerDefaults = defaults.Timers.Containers[containerClass]
-
-	local containerTweens = defaults.Timers.ContainerTweens[containerClass] or {}
-    local userContainer = cfg.Container or {}
-
-    local container = Instance.new(containerClass)
-
-    for prop, value in pairs(containerDefaults) do
-	   container[prop] = def(cfg[prop], value)
-    end
-
-    local timerConfig = {
-	   Rounding = def(cfg.Rounding, 2),
-	   Text = merge(textDefaults.Text, cfg.Text),
-	   Stroke = merge(textDefaults.Stroke, cfg.Stroke),
-	   TweenIn = merge(textDefaults.TweenIn, cfg.TweenIn),
-	   TweenOut = merge(textDefaults.TweenOut, cfg.TweenOut),
-
-	   Container = container,
-	   ContainerTweenIn = merge(containerTweens.TweenIn or {}, userContainer.TweenIn),
-	   ContainerTweenOut = merge(containerTweens.TweenOut or {}, userContainer.TweenOut),
-    }
-
-	local newTimer = TimerService.newTimer(timerConfig)
-	local newTimerInst = newTimer.Instance
-
-	if EType == 1 then
-		container.Visible = false
-		container.Parent = UIService.KitUI.TopUIContainer
-	else
-		container.Parent = part
-	end
-
-	newTimerInst.Parent = container
-
-	return {
-		Timer = newTimer,
-		Container = container,
-	}
-end
-
-local function executeGuis(data, now)
-	local timers = {}
-
-	for _, name in ipairs({
-		"ScreenGui",
-		"SurfaceGui",
-		"BillboardGui",
-	}) do
-		local gui = data[name]
-
-		if gui and gui.Timer then
-			local timer = gui.Timer
-
-			timer:Activate(now, data.Duration)
-			timers[#timers + 1] = timer
-
-			if gui.Container and gui.Container:IsA("Frame") then
-				gui.Container.Visible = true
-			end
-		end
-	end
-
-	return function(updateNow)
-		for i = #timers, 1, -1 do
-			local timer = timers[i]
-
-			if not timer or type(timer.Thread) ~= "function" then
-				table.remove(timers, i)
-				continue
-			end
-
-			if not timer:Thread(updateNow) then
-				table.remove(timers, i)
-			end
-		end
-
-		return #timers > 0
-	end
-end
-
-local function createPropertyTween(from, target, settings, now)
-	settings = settings or {}
-
-	local duration = settings.Duration or 1
-	local exponent = settings.EasingExponent or 1
-	local direction = settings.EasingDirection or "out"
-
-	return {
-		From = from,
-		Target = target,
-
-		Duration = duration,
-		Ease = TweeningService.makeEase(direction, exponent),
-
-		StartTime = now,
-	}
-end
 
 local module = {
 	Packages = {
@@ -292,6 +38,7 @@ local module = {
 		TimerService = false,
 		UIService = false,
 		PlayerService = false,
+		Constructors = false,
 	},
 }
 
@@ -302,6 +49,17 @@ function module.Init()
 	TimerService = module.Packages.TimerService
 	UIService = module.Packages.UIService
 	PlayerService = module.Packages.PlayerService
+	Constructors = module.Packages.Constructors
+
+	def = Constructors.def
+	merge = Constructors.merge
+	setupTween = Constructors.setupTween
+
+	setupGui = TimerService.setupGui
+	executeGuis = TimerService.executeGuis
+
+	initTargetTweens = TweeningService.initTargetTweens
+	updateTweens = TweeningService.updateTweens
 end
 
 function module:Execute(obby, part, data)
@@ -309,7 +67,7 @@ function module:Execute(obby, part, data)
 		error(`Got 'nil' for data for {part.Name}`)
 	end
 
-	local packagedData = ObbyAPI:WriteToMem(obby, "Button", part.Id, {
+	local packagedData = ObbyAPI:WriteToMem(obby, "Booster", part.Id, {
 	    ActivateOnPlayer = def(data.ActivateOnPlayer, defaults.ActivateOnPlayer),
 		ActivateOnPart = def(data.ActivateOnPart, defaults.ActivateOnPart),
 		ActivateOnClick = def(data.ActivateOnClick, defaults.ActivateOnClick),
@@ -329,6 +87,7 @@ function module:Execute(obby, part, data)
 		OnDeactivate = data.OnDeactivate,
 
 		TimerThread = false,
+		_update = false,
 
 		Active = false,
 		Destroyed = false,
@@ -338,29 +97,47 @@ function module:Execute(obby, part, data)
 		if packagedData.Active or packagedData.Destroyed then
 			return
 		end
-
+		
+		if packagedData.ActivateOnPlayer then
+	        if (partModel and partModel.Id) ~= PlayerService.Character.Id and not packagedData.ActivateOnPart then
+	            return 
+	        end
+	    elseif packagedData.ActivateOnPart then
+	        if (partModel and partModel.Id) == PlayerService.Character.Id and not packagedData.ActivateOnPlayer then
+	            return
+	        end
+	    end
+		
 		self:Activate(obby, part, packagedData)
+		packagedData._update = module.Update(obby, ObbyAPI:GetFromMem(obby, "Booster", part.Id), part)
 	end)
     
-	return UpdateService.Register(function(dt, now)
-		if not (packagedData.Active or packagedData.PropertyTweens) then
+	return packagedData._update, part.Id
+end
+
+function module.Update(obby, cfg, part, tID)
+    return UpdateService.Register(function(dt, t)
+		if not (cfg.Active or cfg.PropertyTweens) then
+		    cfg._update:Disconnect()
 			return
 		end
 
 		if not part or not part.Parent then
-		    packagedData.Destroyed = true
-		    ObbyAPI:DisconnectConnection(obby, part.Id, tID)
+		    cfg.Destroyed = true
+		    cfg._update:Disconnect()
+		    ObbyAPI:DisconnectConnections(obby, part.Id)
 		    return
 	    end
 
-        if packagedData.TimerThread and not packagedData.TimerThread(now, false) then
-            packagedData.TimerThread = false
+        if cfg.TimerThread and not cfg.TimerThread(t, false) then
+            cfg.TimerThread = false
         end
 
-        if packagedData.Duration ~= 0 and packagedData.ActivateTime and now - packagedData.ActivateTime >= packagedData.Duration then
-            self:Deactivate(obby, part, packagedData)
+        if cfg.Duration ~= 0 and cfg.ActivateTime and t - cfg.ActivateTime >= cfg.Duration then
+            cfg._update:Disconnect()
+            module:Deactivate(obby, part, cfg)
         end
-    end), part.Id
+    end)
 end
 
 function module:Activate(obby, part, data)

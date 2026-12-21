@@ -1,6 +1,6 @@
 {
-  "class": "UIAspectRatioConstraint",
-  "properties": {
-    "Name": "UIAspectRatioConstraint"
-  }
+	"class": "UIAspectRatioConstraint",
+	"properties": {
+		"Name": "UIAspectRatioConstraint"
+	}
 }

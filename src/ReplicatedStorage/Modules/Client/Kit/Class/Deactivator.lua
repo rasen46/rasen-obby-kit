@@ -21,11 +21,7 @@ function module:Execute(obby, part, data)
 	    toDeactivate = data.Deactivate
 	})
 	
-	return UpdateService.Register(function(dt)
-		if not part then
-			return
-		end
-	end), part.Id
+	return nil, part.Id
 end
 
 return module
