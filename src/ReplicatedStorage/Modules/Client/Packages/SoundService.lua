@@ -34,7 +34,6 @@ function module.InitSound(id, SType)
     newSound.Parent = SoundService
 
     module.Sounds[SType][id] = newSound
-    
 end
 
 function module.PlaySound(id, SType)
