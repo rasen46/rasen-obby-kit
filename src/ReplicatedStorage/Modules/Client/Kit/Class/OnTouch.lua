@@ -3,7 +3,7 @@ local UpdateService
 local TweeningService
 local TimerService
 local UIService
-local Constructors
+local Basic
 
 local def, merge, setupTween
 local setupGui, executeGuis
@@ -50,26 +50,28 @@ local module = {
 		TweeningService = false,
 		TimerService = false,
 		UIService = false,
-		Constructors = false,
+		Basic = false,
 	},
 }
 
 function module.Init()
-	ObbyAPI = module.Packages.ObbyAPI
-	UpdateService = module.Packages.UpdateService
-	TweeningService = module.Packages.TweeningService
-	TimerService = module.Packages.TimerService
-	UIService = module.Packages.UIService
-	Constructors = module.Packages.Constructors
+    local packages = module.Packages
+	ObbyAPI = packages.ObbyAPI
+	UpdateService = packages.UpdateService
+	TweeningService = packages.TweeningService
+	TimerService = packages.TimerService
+	UIService = packages.UIService
+	PlayerService = packages.PlayerService
+	Basic = packages.Basic
 
-	def = Constructors.def
-	merge = Constructors.merge
-	setupTween = Constructors.setupTween
+	def = Basic.def
+	merge = Basic.merge
 
 	setupGui = TimerService.setupGui
 	executeGuis = TimerService.executeGuis
 
 	initTargetTweens = TweeningService.initTargetTweens
+	setupTween = TweeningService.setupTween
 	updateTweens = TweeningService.updateTweens
 end
 

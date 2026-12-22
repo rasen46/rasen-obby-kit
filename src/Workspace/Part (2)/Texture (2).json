@@ -2,6 +2,9 @@
   "class": "Texture",
   "properties": {
     "Name": "Texture",
+    "Face": {
+      "Enum": "NormalId.Back"
+    },
     "Texture": "/texture/6944"
   }
 }

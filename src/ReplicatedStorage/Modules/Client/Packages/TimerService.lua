@@ -1,8 +1,8 @@
 local TweenService = game:GetService("TweenService")
 local UIService
-local Constructors
-local def
-local merge
+local Basic
+
+local def, merge
 
 local dictionary = {
 	EasingStyle = {
@@ -181,16 +181,16 @@ local defaults = {
 local module = {
 	Packages = {
 		UIService = false,
-		Constructors = false,
+		Basic = false,
 	},
 }
 
 function module.Init()
 	UIService = module.Packages.UIService
-	Constructors = module.Packages.Constructors
+	Basic = module.Packages.Basic
 
-	def = Constructors.def
-	merge = Constructors.merge
+	def = Basic.def
+	merge = Basic.merge
 end
 
 function module.setupGui(cfg, EType, part, containerOverrides)

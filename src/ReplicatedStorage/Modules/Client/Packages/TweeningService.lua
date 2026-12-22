@@ -5,7 +5,18 @@ additional edits made by Laminar
 
 ]]
 
-local module = {}
+local Basic, def
+
+local defaults = {
+	Tweens = {
+		Duration = 0.2,
+		EasingDirection = "out",
+		EasingExponent = 2,
+		Settings = {
+			ApplyNonFloatsNow = false,
+		},
+	},
+}
 
 local function linear(alpha)
 	return alpha
@@ -41,6 +52,12 @@ local function canLerp(value)
 		or valueType == "Vector2"
 end
 
+local module = {
+    Packages = {
+        Basic = false,
+    }
+}
+
 local function buildTween(from, to, cfg, t)
 	cfg = cfg or {}
 
@@ -57,6 +74,12 @@ local function buildTween(from, to, cfg, t)
 
 		StartTime = t,
 	}
+end
+
+function module.Init()
+    Basic = module.Packages.Basic
+    
+    def = Basic.def
 end
 
 function module.makeEase(direction, exponent)
@@ -102,8 +125,28 @@ end
 	return false
 end
 
+function module.setupTween(settings, shared, fallback, defCfg)
+	settings = settings or {}
+	shared = shared or {}
+	fallback = fallback or {}
+
+	local cDef = defCfg or defaults.Tweens
+
+	return {
+		Duration = def(settings.Duration, def(shared.Duration, def(fallback.Duration, cDef.Duration))),
+		EasingDirection = def(
+			settings.EasingDirection,
+			def(shared.EasingDirection, def(fallback.EasingDirection, cDef.EasingDirection))
+		),
+		
+		EasingExponent = def(settings.EasingExponent, def(shared.EasingExponent, cDef.EasingExponent)),
+		EasingStyle = def(settings.EasingStyle, fallback.EasingStyle),
+		Settings = def(settings.Settings, fallback.Settings),
+	}
+end
+
 function module.initTargetTweens(data, restoring)
-	local now = os.clock()
+	local t = os.clock()
 	local tweens = {}
 
 	for targetPart, properties in pairs(data.TargetParts) do
@@ -125,7 +168,7 @@ function module.initTargetTweens(data, restoring)
 						Part = targetPart,
 						Property = property,
 
-						State = buildTween(current, destination, settings, now),
+						State = buildTween(current, destination, settings, t),
 					}
 				end
 			end
@@ -135,7 +178,7 @@ function module.initTargetTweens(data, restoring)
 	data.PropertyTweens = tweens
 end
 
-function module.updateTweens(tweens, now)
+function module.updateTweens(tweens, t)
 	if not tweens then
 		return nil
 	end
@@ -150,7 +193,7 @@ function module.updateTweens(tweens, now)
 			continue
 		end
 
-		local alpha = if state.Duration <= 0 then 1 else math.clamp((now - state.StartTime) / state.Duration, 0, 1)
+		local alpha = if state.Duration <= 0 then 1 else math.clamp((t - state.StartTime) / state.Duration, 0, 1)
 
 		if alpha >= 1 then
 			instance[tween.Property] = state.Target

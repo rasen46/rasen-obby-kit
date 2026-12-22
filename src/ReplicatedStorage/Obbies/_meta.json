@@ -1,7 +1,6 @@
 {
-	"class": "Folder",
-	"properties": {
-		"Name": "Obbies",
-		"EditorCollapsed": true
-	}
+  "class": "Folder",
+  "properties": {
+    "Name": "Obbies"
+  }
 }

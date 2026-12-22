@@ -3,7 +3,7 @@
   "properties": {
     "Name": "Texture",
     "Face": {
-      "Enum": "NormalId.Top"
+      "Enum": "NormalId.Left"
     },
     "Texture": "/texture/6944"
   }

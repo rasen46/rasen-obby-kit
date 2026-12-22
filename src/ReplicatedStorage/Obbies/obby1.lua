@@ -332,28 +332,34 @@ local obbyData = {
 
 function obbyData.bro()
     -- stress testing
-	-- for i = 1, 1000 do
-	-- local newPart = Instance.new("Part")
-	-- -- repeat
-	-- -- task.wait()
-	-- -- until newPart
-	-- newPart.Parent = workspace
-	-- newPart.Position = workspace.as.Position
-	-- obbyData.src.Class.Spinner[newPart] = { Axis = Vector3.new(0, 180, 0) }
-	-- -- obbyData.src.Class.Button[newPart] = {
-	-- -- Duration = 10,
-	-- -- TargetParts = {
-	-- -- [newPart] = {
-	-- -- Transparency = 1,
-	-- -- CanCollide = false
-	-- -- },
-	-- -- },
-	-- -- ScreenGui = {
-	-- -- Rounding = math.random(0,10)
-	-- -- },
-	-- -- Tween = {Duration = 0.5, EasingDirection = "inout", EasingExponent = 2}
-	-- -- }
-	-- end
+	for i = 1, 10000 do
+	local newPart = Instance.new("Part")
+	-- repeat
+	-- task.wait()
+	-- until newPart
+	newPart.Parent = workspace
+	newPart.Position = workspace.as.Position
+	obbyData.src.Class.Obriter[newPart] = {
+					Axis = Vector3.new(0, 0, 1),
+					AxisOffset = Vector3.new(math.random(0,360), math.random(0,360), math.random(0,360)),
+					AngularSpeed = math.random(0,360),
+					Distance = math.random(0,100),
+					FaceOrigin = true,
+				}
+	-- obbyData.src.Class.Button[newPart] = {
+	-- Duration = 10,
+	-- TargetParts = {
+	-- [newPart] = {
+	-- Transparency = 1,
+	-- CanCollide = false
+	-- },
+	-- },
+	-- ScreenGui = {
+	-- Rounding = math.random(0,10)
+	-- },
+	-- Tween = {Duration = 0.5, EasingDirection = "inout", EasingExponent = 2}
+	-- }
+	end
 
 	return obbyData
 end

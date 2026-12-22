@@ -1,6 +1,6 @@
 {
-	"class": "UIScale",
-	"properties": {
-		"Name": "UIScale"
-	}
+  "class": "UIScale",
+  "properties": {
+    "Name": "UIScale"
+  }
 }

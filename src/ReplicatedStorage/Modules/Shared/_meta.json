@@ -1,6 +1,6 @@
 {
-	"class": "Folder",
-	"properties": {
-		"Name": "Shared"
-	}
+  "class": "Folder",
+  "properties": {
+    "Name": "Shared"
+  }
 }

@@ -1,9 +1,9 @@
 {
-	"class": "Sound",
-	"properties": {
-		"Name": "Music",
-		"SoundId": "/sound/6319",
-		"Looped": true,
-		"Playing": true
-	}
+  "class": "Sound",
+  "properties": {
+    "Name": "Music",
+    "SoundId": "/sound/6319",
+    "Looped": true,
+    "Playing": true
+  }
 }

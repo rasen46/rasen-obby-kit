@@ -1,6 +1,6 @@
 {
-	"class": "RemoteEvent",
-	"properties": {
-		"Name": "rOK_PlayerEvent"
-	}
+  "class": "RemoteEvent",
+  "properties": {
+    "Name": "rOK_PlayerEvent"
+  }
 }

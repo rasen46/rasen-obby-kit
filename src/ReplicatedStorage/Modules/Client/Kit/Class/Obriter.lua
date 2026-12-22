@@ -71,7 +71,7 @@ function module:Execute(obby, part, data)
         OrbitZ = orbitZ,
         AngularSpeed = angularSpeed,
         FaceOrigin = faceOrigin,
-    } 
+    })
     
     @native local function process(dt)
         local angle = packagedData.Angle + packagedData.AngularSpeed * dt

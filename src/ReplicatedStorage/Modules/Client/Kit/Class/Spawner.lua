@@ -1,8 +1,9 @@
 local ObbyAPI
 local UpdateService
 local PlayerService
+local TweeningService
 
-local Constructors
+local Basic
 local def, merge, setupTween
 
 local defaults = {
@@ -50,20 +51,23 @@ local module = {
 		ObbyAPI = false,
 		UpdateService = false,
 		PlayerService = false,
-		Constructors = false,
+		TweeningService = false,
+		Basic = false,
 	},
 }
 
 function module.Init()
-	ObbyAPI = module.Packages.ObbyAPI
-	UpdateService = module.Packages.UpdateService
-	PlayerService = module.Packages.PlayerService
+    local packages = module.Packages
+	ObbyAPI = packages.ObbyAPI
+	UpdateService = packages.UpdateService
+	PlayerService = packages.PlayerService
+	TweeningService = packages.TweeningService
 
-	Constructors = module.Packages.Constructors
+	Basic = module.Packages.Basic
 
-	def = Constructors.def
-	merge = Constructors.merge
-	setupTween = Constructors.setupTween
+	def = Basic.def
+	merge = Basic.merge
+	setupTween = TweeningService.setupTween
 end
 
 function module:Execute(obby, part, data)

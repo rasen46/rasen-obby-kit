@@ -9,7 +9,7 @@ local fps_poll_rate = 0.1
 local maxDataPoints = 30
 local barWidth = 5
 local barSpacing = 0
-local maxValue = 100
+local maxValue = 400
 local graphHeight = 157
 
 local frames_rendered = 0
@@ -41,9 +41,9 @@ local function createBars(g, index, value1, max1)
 	local xPos = (barWidth + barSpacing) * (index - 1)
 	local color = Color3.fromRGB(7, 138, 48)
 
-	if value1 > 100 then
+	if value1 > 400 then
 		color = Color3.fromRGB(252, 231, 66)
-		if value1 > 500 then
+		if value1 > 2000 then
 			color = Color3.fromRGB(217, 17, 24)
 		end
 	end
@@ -68,7 +68,7 @@ local function updateGraph(g)
 	local startIndex = math.max(#module.KitData - maxDataPoints + 1, 1)
 	local drawIndex = 1
 
-	local localMax = 100
+	local localMax = 400
 	for i = startIndex, #module.KitData do
 		if module.KitData[i] then
 			localMax = math.max(localMax, module.KitData[i])

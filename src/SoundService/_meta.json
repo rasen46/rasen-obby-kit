@@ -1,6 +1,6 @@
 {
-	"class": "SoundService",
-	"properties": {
-		"EditorCollapsed": true
-	}
+  "class": "SoundService",
+  "properties": {
+    "EditorCollapsed": true
+  }
 }

@@ -2,7 +2,7 @@ local ObbyAPI
 local UpdateService
 local PlayerService
 local RemoteHandler
-local Constructors
+local Basic
 
 local def
 
@@ -16,7 +16,7 @@ local module = {
 		UpdateService = false,
 		PlayerService = false,
 		RemoteHandler = false,
-		Constructors = false,
+		Basic = false,
 	},
 }
 
@@ -25,9 +25,9 @@ function module.Init()
 	UpdateService = module.Packages.UpdateService
 	PlayerService = module.Packages.PlayerService
 	RemoteHandler = module.Packages.RemoteHandler
-	Constructors = module.Packages.Constructors
+	Basic = module.Packages.Basic
 	
-	def = Constructors.def
+	def = Basic.def
 end
 
 function module:Execute(obby, part, data)

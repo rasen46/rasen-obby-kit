@@ -18,7 +18,7 @@ local module = {
 		ObbyAPI = false,
 		UpdateService = false,
 		PlayerService = false,
-		Constructors = false
+		Basic = false
 	},
 }
 
@@ -26,10 +26,10 @@ function module.Init()
 	ObbyAPI = module.Packages.ObbyAPI
 	UpdateService = module.Packages.UpdateService
 	PlayerService = module.Packages.PlayerService
-	Constructors = module.Packages.Constructors
+	Basic = module.Packages.Basic
 	
-	def = Constructors.def
-	merge = Constructors.merge
+	def = Basic.def
+	merge = Basic.merge
 end
 
 function module:Execute(obby, part, data)
