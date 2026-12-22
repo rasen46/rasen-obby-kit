@@ -9,6 +9,7 @@ const module = {
 
 function module.InitSound(id, SType)
     if not id then return error("[SoundService/ERROR] Got invaild sound id (got nil)") end
+    if not module.Sounds[SType] then return error("[SoundService/ERROR] Got invaild SType (got invalid, should either be Music or SFX)") end
     local shouldFormat = typeof(id) ~= "number"
     local sanitizedId
 
@@ -30,7 +31,10 @@ function module.InitSound(id, SType)
 
     local newSound = Instance.new("Sound")
     newSound.SoundId = sanitizedId
-    newSound.Parent = 
+    newSound.Parent = SoundService
+
+    module.Sounds[SType][id] = newSound
+    
 end
 
 function module.PlaySound(id, SType)
